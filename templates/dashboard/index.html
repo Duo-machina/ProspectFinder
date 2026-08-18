@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>" />
+  <title>Prospect Intelligence Engine — Orchestration Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-panel: #111827;
+      --bg-card: #1f2937;
+      --bg-input: #374151;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-focus: #3b82f6;
+      --accent-blue: #3b82f6;
+      --accent-indigo: #6366f1;
+      --accent-purple: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --text-main: #f9fafb;
+      --text-sub: #9ca3af;
+      --text-muted: #6b7280;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      font-size: 14px;
+      min-height: 100vh;
+    }
+
+    /* Layout */
+    .app-container { display: flex; min-height: 100vh; }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 40;
+    }
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; color: #fff;
+    }
+    .brand-title { font-size: 14px; font-weight: 700; color: var(--text-main); }
+    .brand-sub { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .nav-menu { padding: 16px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .nav-label { font-size: 10px; text-transform: uppercase; color: var(--text-muted); padding: 8px 12px 4px; font-weight: 700; letter-spacing: 0.8px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      color: var(--text-sub);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--bg-card); color: var(--text-main); }
+    .nav-link.active { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); font-weight: 600; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+    /* Main Area */
+    .main-wrapper { margin-left: 250px; flex: 1; display: flex; flex-direction: column; }
+    
+    .header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(8px);
+    }
+    .header-title { font-size: 18px; font-weight: 700; }
+    .header-desc { font-size: 12px; color: var(--text-sub); }
+
+    .content-area { padding: 32px; flex: 1; }
+
+    /* Cards & Panels */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .panel-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+    /* Metric Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .metric-card.blue::before { background: var(--accent-blue); }
+    .metric-card.emerald::before { background: var(--accent-emerald); }
+    .metric-card.purple::before { background: var(--accent-purple); }
+    .metric-card.amber::before { background: var(--accent-amber); }
+
+    .metric-val { font-size: 28px; font-weight: 800; margin-top: 6px; letter-spacing: -0.5px; }
+    .metric-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+    .metric-sub { font-size: 11px; color: var(--text-sub); margin-top: 4px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      border: none; transition: all 0.15s; outline: none;
+    }
+    .btn-primary { background: var(--accent-blue); color: #fff; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-success { background: var(--accent-emerald); color: #fff; }
+    .btn-success:hover { background: #059669; }
+    .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); }
+    .btn-secondary:hover { background: var(--bg-input); }
+    .btn-danger { background: var(--accent-rose); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 6px; }
+    .form-control {
+      width: 100%; padding: 10px 14px;
+      background: var(--bg-dark); border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm); color: var(--text-main);
+      font-size: 13px; outline: none; transition: border-color 0.2s;
+    }
+    .form-control:focus { border-color: var(--border-focus); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+    /* Pipeline Orchestrator Bar */
+    .orchestrator-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-card); padding: 16px 20px;
+      border-radius: var(--radius-md); border: 1px solid var(--border-color);
+      margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+    }
+    .pipeline-steps { display: flex; align-items: center; gap: 8px; flex: 1; overflow-x: auto; padding: 8px 0; }
+    .pipeline-step {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px; background: var(--bg-dark);
+      border-radius: 20px; border: 1px solid var(--border-color);
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .pipeline-step.active {
+      background: rgba(59, 130, 246, 0.15); color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+    .pipeline-step.completed {
+      background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+    }
+    .step-arrow { color: var(--text-muted); font-size: 12px; }
+
+    /* Progress Bar Styles */
+    .progress-container {
+      width: 100%; background: var(--bg-dark);
+      border-radius: 10px; height: 6px;
+      margin-top: 4px; overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .progress-fill {
+      height: 100%; background: var(--accent-blue);
+      width: 0%; transition: width 0.4s ease;
+    }
+    .pipeline-step-wrapper {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+
+    /* Data Tables */
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .data-table th {
+      padding: 12px 16px; background: var(--bg-dark);
+      color: var(--text-muted); font-size: 11px; text-transform: uppercase;
+      font-weight: 700; border-bottom: 1px solid var(--border-color);
+    }
+    .data-table td {
+      padding: 14px 16px; border-bottom: 1px solid var(--border-color);
+      font-size: 13px; color: var(--text-main); vertical-align: middle;
+    }
+    .data-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 10px;
+      border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .badge-blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
+    .badge-amber { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+    .badge-rose { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); }
+    .badge-purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+
+    /* Tabs */
+    .tab-bar { display: flex; gap: 8px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; }
+    .tab-btn {
+      padding: 10px 18px; color: var(--text-sub); background: none; border: none;
+      font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Outreach message preview */
+    .message-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.72);
+    }
+    .message-modal.open { display: flex; }
+    .message-dialog {
+      width: min(720px, 100%);
+      max-height: min(760px, calc(100vh - 48px));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+    .message-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .message-modal-kicker,
+    .message-field-label {
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .message-modal-title { margin-top: 4px; font-size: 17px; }
+    .message-modal-company { margin-top: 4px; color: var(--text-sub); font-size: 12px; }
+    .message-modal-close {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .message-modal-close:hover { background: var(--bg-card); color: var(--text-main); }
+    .message-modal-content { padding: 22px 24px; overflow-y: auto; }
+    .message-subject {
+      margin: 6px 0 20px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .message-body {
+      min-height: 220px;
+      max-height: 430px;
+      margin-top: 6px;
+      padding: 16px;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      user-select: text;
+      color: var(--text-main);
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .message-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-color);
+    }
+    .message-copy-status { margin-right: auto; color: var(--accent-emerald); font-size: 12px; }
+    @media (max-width: 640px) {
+      .message-modal { padding: 12px; }
+      .message-dialog { max-height: calc(100vh - 24px); }
+      .message-modal-header,
+      .message-modal-content,
+      .message-modal-footer { padding-left: 16px; padding-right: 16px; }
+      .message-modal-footer { flex-wrap: wrap; }
+    }
+
+    /* Log terminal */
+    .terminal-box {
+      background: #060913; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 16px; font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; max-height: 280px; overflow-y: auto; color: #a7f3d0;
+    }
+    .terminal-line { margin-bottom: 4px; display: flex; gap: 12px; }
+    .terminal-time { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo">🎯</div>
+      <div>
+        <div class="brand-title">Pluggedspace</div>
+        <div class="brand-sub">Intelligence Engine</div>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <div class="nav-label">Main Orchestrator</div>
+      <a class="nav-link active" onclick="switchSection('orchestrator', this)">
+        <span>⚡</span> Pipeline Orchestrator
+      </a>
+      <a class="nav-link" onclick="switchSection('overview', this)">
+        <span>📊</span> Executive Overview
+      </a>
+
+      <div class="nav-label">Execution Stages</div>
+      <a class="nav-link" onclick="switchSection('campaigns', this)">
+        <span>🚀</span> 1. Campaigns & Discovery
+      </a>
+      <a class="nav-link" onclick="switchSection('enrichment', this)">
+        <span>🌐</span> 2. Crawl & Enrichment
+      </a>
+      <a class="nav-link" onclick="switchSection('scoring', this)">
+        <span>⭐</span> 3. Lead Scoring & Fit
+      </a>
+      <a class="nav-link" onclick="switchSection('qualification', this)">
+        <span>🎯</span> 4. Qualification Queue
+      </a>
+      <a class="nav-link" onclick="switchSection('outreach', this)">
+        <span>✉️</span> 5. AI Outreach Generator
+      </a>
+      <a class="nav-link" onclick="switchSection('zoho', this)">
+        <span>🔗</span> 6. Zoho CRM Integration
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div class="main-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="header-title" id="page-title">Pipeline Orchestrator</div>
+        <div class="header-desc" id="page-desc">Run, monitor and review end-to-end prospect discovery and qualification workflows</div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-secondary" onclick="loadAllDashboardData()">🔄 Refresh Data</button>
+        <button class="btn btn-secondary" onclick="requalifyLeads()">♻️ Requalify Leads</button>
+        <button class="btn btn-primary" onclick="openNewCampaignModal()">+ New Campaign</button>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content-area">
+
+      <!-- Metrics Row -->
+      <div class="metrics-grid">
+        <div class="metric-card blue">
+          <div class="metric-label">Active Campaigns</div>
+          <div class="metric-val" id="metric-campaigns">0</div>
+          <div class="metric-sub" id="metric-campaigns-sub">0 total campaigns</div>
+        </div>
+        <div class="metric-card purple">
+          <div class="metric-label">Search Queries Executed</div>
+          <div class="metric-val" id="metric-searches">0</div>
+          <div class="metric-sub" id="metric-searches-sub">0 raw results extracted</div>
+        </div>
+        <div class="metric-card amber">
+          <div class="metric-label">Companies Enriched</div>
+          <div class="metric-val" id="metric-companies">0</div>
+          <div class="metric-sub" id="metric-companies-sub">0 website crawls</div>
+        </div>
+        <div class="metric-card emerald">
+          <div class="metric-label">Qualified Leads</div>
+          <div class="metric-val" id="metric-leads">0</div>
+          <div class="metric-sub" id="metric-leads-sub">0 synced to Zoho CRM</div>
+        </div>
+      </div>
+
+      <!-- SECTION: Pipeline Orchestrator -->
+      <section id="section-orchestrator" class="section-block">
+        <div class="orchestrator-bar">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-weight: 700; font-size: 14px;">Select Campaign:</span>
+            <select class="form-control" id="orchestrator-campaign-select" style="width: 260px;" onchange="onCampaignSelectChange()">
+              <option value="">-- Choose Campaign --</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-success" onclick="runActiveCampaign()">🚀 Run Full Pipeline</button>
+            <button class="btn btn-secondary" onclick="pauseActiveCampaign()">⏸ Pause</button>
+          </div>
+        </div>
+
+        <!-- Pipeline Progress Steps -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>🔄</span> Pipeline Execution Flow</div>
+            <span class="badge badge-blue" id="pipeline-status-badge">Ready</span>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pipeline-step completed" id="step-discovery">1. Discovery</div>
+            <span class="step-arrow">→</span>
+            <div class="pipeline-step" id="step-extraction">2. Extraction</div>
+            <span class="step-arrow">→</span>
+            <div class="pipeline-step" id="step-enrichment">3. Website Crawl</div>
+            <span class="step-arrow">→</span>
+            <div class="pipeline-step" id="step-signals">4. Signal Detection</div>
+            <span class="step-arrow">→</span>
+            <div class="pipeline-step" id="step-segment">5. Segment Classification</div>
+            <span class="step-arrow">→</span>
+            <div class="pipeline-step" id="step-scoring">6. Lead Scoring</div>
+            <span class="step-arrow">→</span>
+            <div class="pipeline-step" id="step-review">7. Review Queue</div>
+            <span class="step-arrow">→</span>
+            <div class="pipeline-step" id="step-zoho">8. Zoho Sync</div>
+          </div>
+        </div>
+
+        <!-- Tabbed Live Results Area -->
+        <div class="panel">
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchTab('tab-leads', this)">🎯 Leads & Scoring (Live Results)</button>
+            <button class="tab-btn" onclick="switchTab('tab-searches', this)">🔍 Search & Discovery Jobs</button>
+            <button class="tab-btn" onclick="switchTab('tab-enrichments', this)">🌐 Website Enrichments</button>
+            <button class="tab-btn" onclick="switchTab('tab-outreach', this)">✉️ Outreach Drafts</button>
+          </div>
+
+          <!-- Tab: Leads -->
+          <div id="tab-leads" class="tab-content active">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Company & Industry</th>
+                  <th>Identified Problem & Solution</th>
+                  <th>Score (0-20)</th>
+                  <th>Segment</th>
+                  <th>Opp. Score (0-100)</th>
+                  <th>Fit Breakdown</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="table-leads-body">
+                <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Select a campaign or load data to view leads.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tab: Search Jobs -->
+          <div id="tab-searches" class="tab-content">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Search Query</th>
+                  <th>Provider</th>
+                  <th>Results Found</th>
+                  <th>Status</th>
+                  <th>Duration</th>
+                  <th>Executed At</th>
+                </tr>
+              </thead>
+              <tbody id="table-searches-body">
+                <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No search jobs yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tab: Enrichments -->
+          <div id="tab-enrichments" class="tab-content">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Website URL</th>
+                  <th>Pages Crawled</th>
+                  <th>Status</th>
+                  <th>Crawled At</th>
+                </tr>
+              </thead>
+              <tbody id="table-enrichments-body">
+                <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No website crawl logs.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tab: Outreach Drafts -->
+          <div id="tab-outreach" class="tab-content">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Channel</th>
+                  <th>Subject Line</th>
+                  <th>AI Model</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="table-outreach-body">
+                <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No outreach drafts generated yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Terminal Log -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>📟</span> Real-Time Activity Log</div>
+            <button class="btn btn-secondary btn-sm" onclick="clearLog()">Clear</button>
+          </div>
+          <div class="terminal-box" id="terminal-log">
+            <div class="terminal-line"><span class="terminal-time">[System]</span> Engine initialized. Dashboard ready.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Executive Overview -->
+      <section id="section-overview" class="section-block" style="display: none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>📊</span> Pipeline Metrics & Performance Breakdown</div>
+          </div>
+          <div class="form-row" style="margin-bottom: 20px;">
+            <div class="metric-card blue">
+              <div class="metric-label">High-Quality Leads (Score ≥15)</div>
+              <div class="metric-val" id="metric-high-quality">0</div>
+            </div>
+            <div class="metric-card emerald">
+              <div class="metric-label">Average Score</div>
+              <div class="metric-val" id="metric-avg-score">0.0</div>
+            </div>
+            <div class="metric-card purple">
+              <div class="metric-label">Zoho Sync Success Rate</div>
+              <div class="metric-val" id="metric-sync-rate">100%</div>
+            </div>
+            <div class="metric-card emerald">
+              <div class="metric-label">Avg Opportunity Score</div>
+              <div class="metric-val" id="metric-opp-avg">0.0</div>
+            </div>
+            <div class="metric-card amber">
+              <div class="metric-label">High-Opportunity Leads (≥70)</div>
+              <div class="metric-val" id="metric-opp-high">0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Campaigns -->
+      <section id="section-campaigns" class="section-block" style="display: none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>🚀</span> All Discovery Campaigns</div>
+            <button class="btn btn-primary" onclick="openNewCampaignModal()">Create Campaign</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Campaign Name</th>
+                <th>Industry</th>
+                <th>Locations</th>
+                <th>Status</th>
+                <th>Companies Found</th>
+                <th>Leads Generated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-campaigns-body">
+              <tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Loading campaigns...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION: Crawl & Enrichment -->
+      <section id="section-enrichment" class="section-block" style="display: none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>🌐</span> Website Crawl & Enrichment</div>
+            <button class="btn btn-secondary btn-sm" onclick="loadEnrichmentsData()">Refresh</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Website URL</th>
+                <th>Pages Crawled</th>
+                <th>Status</th>
+                <th>Crawled At</th>
+              </tr>
+            </thead>
+            <tbody id="table-enrichments-section-body">
+              <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No website crawl logs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION: Lead Scoring -->
+      <section id="section-scoring" class="section-block" style="display: none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>⭐</span> Lead Scoring & Fit Analysis</div>
+            <button class="btn btn-secondary btn-sm" onclick="loadLeadsData()">Refresh</button>
+          </div>
+          <table class="data-table">
+            <thead>
+                <tr>
+                  <th>Company & Contact Route</th>
+                  <th>Identified Problem & Solution</th>
+                  <th>Score (0-20)</th>
+                  <th>Segment</th>
+                  <th>Opp. Score (0-100)</th>
+                  <th>Fit Breakdown</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="table-leads-section-body">
+                <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">No actionable leads yet. Qualified leads require evidence, score and a public contact route.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION: Qualification Queue -->
+      <section id="section-qualification" class="section-block" style="display: none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>🎯</span> Lead Qualification & Human Review Queue</div>
+            <button class="btn btn-secondary btn-sm" onclick="loadLeadsData()">Refresh Queue</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Score</th>
+                <th>Segment</th>
+                <th>Opp. Score (0-100)</th>
+                <th>Problem Statement</th>
+                <th>Recommended Solution</th>
+                <th>Status</th>
+                <th>Approve & Sync</th>
+              </tr>
+            </thead>
+              <tbody id="table-qualification-body">
+                <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Loading qualification queue...</td></tr>
+              </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION: AI Outreach Generator -->
+      <section id="section-outreach" class="section-block" style="display: none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>✉️</span> AI Outreach Generator</div>
+            <button class="btn btn-secondary btn-sm" onclick="loadOutreachData()">Refresh</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Channel</th>
+                <th>Subject Line</th>
+                <th>AI Model</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-outreach-section-body">
+              <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No outreach drafts generated yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION: Zoho Sync -->
+      <section id="section-zoho" class="section-block" style="display: none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title"><span>🔗</span> Zoho CRM Sync Settings & Status</div>
+            <button class="btn btn-secondary btn-sm" onclick="testZohoConnection()">Test Connection</button>
+          </div>
+          <p style="color: var(--text-sub); margin-bottom: 16px;">
+            Approved leads automatically push to Zoho CRM as new Prospect Lead records.
+          </p>
+          <div id="zoho-status-box" style="padding: 12px; background: var(--bg-card); border-radius: var(--radius-sm); margin-bottom: 20px;">
+            Status: <span class="badge badge-green" id="zoho-badge">Ready</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modal: New Campaign -->
+<div id="modal-campaign" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:100; align-items:center; justify-content:center; padding:20px; overflow-y:auto;">
+  <div style="background:var(--bg-panel); border:1px solid var(--border-color); border-radius:var(--radius-lg); width:580px; max-width:95vw; padding:28px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.5);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+      <div>
+        <h3 style="font-size:17px; font-weight:700; color:var(--text-main);">Create Discovery Campaign</h3>
+        <p style="font-size:12px; color:var(--text-muted);">Configure targeting criteria, ICP signals, and qualification rules</p>
+      </div>
+      <button type="button" class="message-modal-close" style="font-size:22px; cursor:pointer;" onclick="closeNewCampaignModal()">&times;</button>
+    </div>
+    <form id="form-campaign" onsubmit="handleCreateCampaign(event)">
+      <!-- Preset: Target Segment -->
+      <div class="form-group" style="background:rgba(59, 130, 246, 0.08); border:1px solid rgba(59, 130, 246, 0.25); border-radius:var(--radius-sm); padding:12px; margin-bottom:16px;">
+        <label class="form-label" style="color:var(--accent-blue); font-weight:600;">🎯 Target Segment Preset (1-Click Auto-Fill)</label>
+        <select class="form-control" name="segment" id="campaign-segment-select" onchange="onSegmentSelectChange(this.value)">
+          <option value="">-- Select a segment (optional) --</option>
+        </select>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">
+          💡 Selecting a segment automatically pre-fills industry, pain points, buying signals, solutions, and target roles.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Campaign Name *</label>
+        <input type="text" class="form-control" name="name" id="campaign-name-input" placeholder="e.g. Nigeria Logistics Automation Q3" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Industry *</label>
+          <input type="text" class="form-control" name="industry" id="campaign-industry-input" placeholder="e.g. logistics" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Locations (comma separated) *</label>
+          <input type="text" class="form-control" name="locations" id="campaign-locations-input" placeholder="Nigeria, South Africa, Kenya" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Pain Points to Identify (comma separated)</label>
+        <input type="text" class="form-control" name="pain_points" id="campaign-pain-points-input" placeholder="manual operations, slow tracking, dispatch bottlenecks" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Buying Signals (comma separated)</label>
+        <input type="text" class="form-control" name="buying_signals" id="campaign-buying-signals-input" placeholder="expansion, hiring, new warehouse, tech modernization" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Pluggedspace Solutions to Pitch</label>
+          <input type="text" class="form-control" name="solutions" id="campaign-solutions-input" placeholder="e.g. Weave, Operations dashboards" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Decision-Maker Roles</label>
+          <input type="text" class="form-control" name="target_roles" id="campaign-target-roles-input" placeholder="e.g. CEO, COO, CTO, Head of Logistics" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Minimum Score (0-20)</label>
+          <input type="number" class="form-control" name="minimum_score" id="campaign-min-score-input" value="6" min="0" max="20" />
+          <div style="font-size:10px; color:var(--text-muted); margin-top:3px;">Default: 6 (leads also qualify at Opp Score ≥ 45)</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Max Results</label>
+          <input type="number" class="form-control" name="max_results" value="100" min="1" max="1000" />
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button type="button" class="btn btn-secondary" onclick="closeNewCampaignModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create & Start</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Outreach Message -->
+<div id="modal-message" class="message-modal" role="dialog" aria-modal="true" aria-labelledby="message-modal-title" onclick="if (event.target === this) closeMessageModal()">
+  <div class="message-dialog" role="document">
+    <div class="message-modal-header">
+      <div>
+        <div class="message-modal-kicker">Outreach draft</div>
+        <h3 id="message-modal-title" class="message-modal-title">Message preview</h3>
+        <div id="message-modal-company" class="message-modal-company"></div>
+      </div>
+      <button type="button" class="message-modal-close" aria-label="Close message preview" onclick="closeMessageModal()">&times;</button>
+    </div>
+    <div class="message-modal-content">
+      <div class="message-field-label">Subject</div>
+      <div id="message-modal-subject" class="message-subject"></div>
+      <div class="message-field-label">Message</div>
+      <pre id="message-modal-body" class="message-body" tabindex="0"></pre>
+    </div>
+    <div class="message-modal-footer">
+      <span id="message-copy-status" class="message-copy-status" aria-live="polite"></span>
+      <button type="button" class="btn btn-secondary" onclick="closeMessageModal()">Close</button>
+      <button type="button" class="btn btn-primary" onclick="copyMessageToClipboard()">Copy message</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let campaignsData = [];
+  let outreachDrafts = [];
+  let currentCampaignId = null;
+  let messageModalCopyTimer = null;
+
+  function logTerminal(msg) {
+    const box = document.getElementById('terminal-log');
+    const time = new Date().toLocaleTimeString();
+    box.innerHTML += `<div class="terminal-line"><span class="terminal-time">[${time}]</span> ${msg}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function clearLog() {
+    document.getElementById('terminal-log').innerHTML = '';
+  }
+
+  function switchSection(id, element) {
+    document.querySelectorAll('.section-block').forEach(el => el.style.display = 'none');
+    document.getElementById('section-' + id).style.display = 'block';
+    
+    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+    if (element) element.classList.add('active');
+
+    const titleMap = {
+      'orchestrator': 'Pipeline Orchestrator',
+      'overview': 'Executive Overview',
+      'campaigns': 'Campaign Management',
+      'enrichment': 'Crawl & Enrichment',
+      'scoring': 'Lead Scoring',
+      'qualification': 'Qualification Queue',
+      'outreach': 'Outreach Drafts',
+      'zoho': 'Zoho CRM Integration'
+    };
+    document.getElementById('page-title').innerText = titleMap[id] || 'Dashboard';
+  }
+
+  function switchTab(tabId, element) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    element.classList.add('active');
+  }
+
+  function getCookie(name) {
+    const cookieString = `; ${document.cookie}`;
+    const parts = cookieString.split(`; ${name}=`);
+    if (parts.length === 2) {
+      return parts.pop().split(';').shift();
+    }
+    return null;
+  }
+
+  async function fetchAPI(endpoint, options={}) {
+    try {
+      const headers = {
+        'Accept': 'application/json',
+        ...(options.headers || {})
+      };
+
+      const method = (options.method || 'GET').toUpperCase();
+      if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+        const csrfToken = getCookie('csrftoken');
+        if (csrfToken && !headers['X-CSRFToken'] && !headers['x-csrftoken']) {
+          headers['X-CSRFToken'] = csrfToken;
+        }
+      }
+
+      const res = await fetch(endpoint, {
+        credentials: 'same-origin',
+        ...options,
+        headers
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        const msg = data.error || (typeof data === 'object' && Object.keys(data).length ? JSON.stringify(data) : `HTTP ${res.status}`);
+        throw new Error(msg);
+      }
+      return await res.json();
+    } catch (e) {
+      logTerminal(`⚠️ API error on ${endpoint}: ${e.message}`);
+      return null;
+    }
+  }
+
+  async function onCampaignSelectChange() {
+    const campaignId = document.getElementById('orchestrator-campaign-select').value;
+    if (!campaignId) {
+      stopProgressPolling();
+      resetProgressUI();
+      return;
+    }
+    
+    logTerminal(`Tracking progress for Campaign #${campaignId}...`);
+    startProgressPolling(campaignId);
+  }
+
+  let progressInterval = null;
+  function startProgressPolling(campaignId) {
+    stopProgressPolling();
+    progressInterval = setInterval(async () => {
+      const data = await fetchAPI(`/dashboard/campaigns/${campaignId}/pipeline/`);
+      if (data) {
+        updateProgressUI(data);
+      }
+    }, 3000);
+  }
+
+  function stopProgressPolling() {
+    if (progressInterval) {
+      clearInterval(progressInterval);
+      progressInterval = null;
+    }
+  }
+
+  function resetProgressUI() {
+    document.querySelectorAll('.progress-fill').forEach(el => el.style.width = '0%');
+    document.querySelectorAll('.pipeline-step').forEach(el => {
+      el.classList.remove('active', 'completed');
+    });
+    document.getElementById('pipeline-status-badge').innerText = 'Ready';
+  }
+
+  function updateProgressUI(data) {
+    const { progress, status } = data;
+    
+    // Update Badge
+    const badge = document.getElementById('pipeline-status-badge');
+    badge.innerText = status.toUpperCase();
+    badge.className = `badge ${status === 'running' ? 'badge-blue' : status === 'completed' ? 'badge-green' : 'badge-amber'}`;
+
+    // Update Bars and Steps
+    const stages = [
+      { id: 'discovery', name: 'Discovery' },
+      { id: 'extraction', name: 'Extraction' },
+      { id: 'enrichment', name: 'Website Crawl' },
+      { id: 'signals', name: 'Signal Detection' },
+      { id: 'segment', name: 'Segment Classification' },
+      { id: 'scoring', name: 'Lead Scoring' }
+    ];
+
+    stages.forEach(stage => {
+      const pct = progress[stage.id] || 0;
+      const fill = document.getElementById(`progress-${stage.id}`);
+      const step = document.getElementById(`step-${stage.id}`);
+      
+      if (fill) fill.style.width = `${pct}%`;
+      
+      if (pct >= 100) {
+        step.classList.add('completed');
+        step.classList.remove('active');
+      } else if (pct > 0) {
+        step.classList.add('active');
+        step.classList.remove('completed');
+      }
+    });
+  }
+
+  async function loadAllDashboardData() {
+    logTerminal("Refreshing dashboard metrics & tables...");
+    
+    // Stats
+    const stats = await fetchAPI('/dashboard/stats/');
+    if (stats) {
+      document.getElementById('metric-campaigns').innerText = stats.campaigns?.total || 0;
+      document.getElementById('metric-campaigns-sub').innerText = `${stats.campaigns?.running || 0} currently running`;
+      document.getElementById('metric-searches').innerText = stats.search?.total_jobs || 0;
+      document.getElementById('metric-searches-sub').innerText = `${stats.search?.total_results || 0} results extracted`;
+      document.getElementById('metric-companies').innerText = stats.companies?.total || 0;
+      document.getElementById('metric-companies-sub').innerText = `${stats.enrichment?.completed || 0} enriched`;
+      document.getElementById('metric-leads').innerText = stats.leads?.qualified || 0;
+      document.getElementById('metric-leads-sub').innerText = `${stats.leads?.scored || 0} scored • ${stats.leads?.zoho_synced || 0} synced to Zoho`;
+
+      document.getElementById('metric-high-quality').innerText = stats.leads?.high_quality || 0;
+      document.getElementById('metric-avg-score').innerText = stats.leads?.avg_score || "0.0";
+      document.getElementById('metric-opp-avg').innerText = stats.leads?.opportunity_score_avg || "0.0";
+      document.getElementById('metric-opp-high').innerText = stats.leads?.opportunity_score_high || 0;
+    }
+
+    // Load Campaigns
+    const camps = await fetchAPI('/api/campaigns/');
+    if (camps) {
+      campaignsData = camps.results || camps;
+      renderCampaignsTable(campaignsData);
+      populateCampaignSelect(campaignsData);
+    }
+
+    // Load secondary feeds together so the scoring and outreach tabs do not
+    // briefly show contradictory states while the page is still loading.
+    await Promise.all([
+      loadLeadsData(),
+      loadSearchJobsData(),
+      loadEnrichmentsData(),
+      loadOutreachData()
+    ]);
+  }
+
+  function populateCampaignSelect(campaigns) {
+    const sel = document.getElementById('orchestrator-campaign-select');
+    sel.innerHTML = '<option value="">-- Choose Campaign --</option>';
+    campaigns.forEach(c => {
+      sel.innerHTML += `<option value="${c.id}">${c.name} (${c.industry}) - [${c.status}]</option>`;
+    });
+  }
+
+  function renderCampaignsTable(campaigns) {
+    const tbody = document.getElementById('table-campaigns-body');
+    if (!campaigns || campaigns.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No campaigns created yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = campaigns.map(c => `
+      <tr>
+        <td><strong>${c.name}</strong></td>
+        <td>${c.industry}</td>
+        <td>${(c.locations || []).join(', ')}</td>
+        <td><span class="badge ${c.status==='running'?'badge-blue':c.status==='completed'?'badge-green':'badge-amber'}">${c.status}</span></td>
+        <td>${c.total_companies_found || 0}</td>
+        <td>${c.total_leads_generated || 0}</td>
+        <td>
+          <button class="btn btn-secondary btn-sm" onclick="triggerRunCampaign(${c.id})">Run</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function loadLeadsData() {
+    const data = await fetchAPI('/dashboard/leads/recent/');
+    if (data && data.leads) {
+      renderLeadsTable(data.scored_leads || data.leads);
+      renderQualificationTable(data.leads);
+    }
+  }
+
+  function renderLeadsTable(leads) {
+    const tbodies = ['table-leads-body', 'table-leads-section-body']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    if (!leads || leads.length === 0) {
+      tbodies.forEach(tbody => tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">No scored candidates yet. Run a campaign to populate this table.</td></tr>');
+      return;
+    }
+    const rows = leads.map(l => `
+      <tr>
+        <td>
+          <strong>${l.company}</strong><br>
+          <small style="color:var(--text-muted);">${l.company_domain} | ${l.company_industry}</small><br>
+          <small style="color:var(--text-sub);">${l.contact_name ? `${l.contact_name}${l.contact_title ? ` — ${l.contact_title}` : ''}` : 'Company contact'}: ${l.contact_email || l.contact_phone || (l.contact_linkedin ? 'LinkedIn profile' : 'Website contact route available')}</small>
+        </td>
+        <td>
+          <div style="font-size:12px;"><strong>Problem:</strong> ${l.identified_problem || 'Analyzing...'}</div>
+          <div style="font-size:11px; color:var(--accent-purple);"><strong>Solution:</strong> ${l.recommended_solution || 'N/A'}</div>
+        </td>
+        <td><strong style="font-size:16px; color:var(--accent-amber);">${l.score}/20</strong></td>
+        <td>${l.segment_name ? `<span class="badge badge-blue">${l.segment_name}</span>` : '<span style="color:var(--text-muted);">Unclassified</span>'}</td>
+        <td>${l.opportunity_score != null ? `<strong style="font-size:14px; color:${l.opportunity_score >= 70 ? 'var(--accent-emerald)' : l.opportunity_score >= 40 ? 'var(--accent-amber)' : 'var(--accent-rose)'}">${l.opportunity_score}/100</strong>` : '<span style="color:var(--text-muted);">—</span>'}</td>
+        <td>
+          <small style="color:var(--text-sub);">
+            Prob: ${l.problem_fit}/5 | Comp: ${l.company_fit}/5<br>
+            DM: ${l.decision_maker_fit}/5 | Timing: ${l.timing_fit}/5
+          </small>
+        </td>
+        <td>
+          <span class="badge ${l.status==='approved'?'badge-green':l.status==='zoho_synced'?'badge-purple':l.status==='qualified'?'badge-blue':'badge-amber'}">${l.status}</span><br>
+          ${l.qualification_reasons?.length ? `<small style="color:var(--text-muted);">${l.qualification_reasons.join('; ')}</small>` : '<small style="color:var(--text-muted);">Ready for review</small>'}
+        </td>
+        <td>
+          ${l.status === 'qualified' ? `<button class="btn btn-success btn-sm" onclick="approveLead(${l.id})">Approve</button>` : ''}
+          ${['qualified', 'approved', 'scored'].includes(l.status) ? `<button class="btn btn-danger btn-sm" onclick="rejectLead(${l.id})">Reject</button>` : ''}
+          ${l.status === 'approved' ? `<button class="btn btn-primary btn-sm" onclick="syncLeadZoho(${l.id})">Sync Zoho</button>` : ''}
+        </td>
+      </tr>
+    `).join('');
+    tbodies.forEach(tbody => tbody.innerHTML = rows);
+  }
+
+  function renderQualificationTable(leads) {
+    const tbody = document.getElementById('table-qualification-body');
+    if (!tbody) return;
+    if (!leads || leads.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">No qualified, contactable leads are ready for review.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = leads.map(l => `
+      <tr>
+        <td><strong>${l.company}</strong></td>
+        <td><span class="badge badge-amber">${l.score}/20</span></td>
+        <td>${l.segment_name ? `<span class="badge badge-blue">${l.segment_name}</span>` : '<span style="color:var(--text-muted);">Unclassified</span>'}</td>
+        <td>${l.opportunity_score != null ? `<strong style="font-size:14px; color:${l.opportunity_score >= 70 ? 'var(--accent-emerald)' : l.opportunity_score >= 40 ? 'var(--accent-amber)' : 'var(--accent-rose)'}">${l.opportunity_score}/100</strong>` : '<span style="color:var(--text-muted);">—</span>'}</td>
+        <td>${l.identified_problem || 'Pending analysis'}</td>
+        <td>${l.recommended_solution || 'Pending'}</td>
+        <td><span class="badge badge-blue">${l.status}</span></td>
+        <td>
+          ${l.status === 'qualified' ? `<button class="btn btn-success btn-sm" onclick="approveLead(${l.id})">Approve</button>` : ''}
+          ${['qualified', 'approved', 'scored'].includes(l.status) ? `<button class="btn btn-danger btn-sm" onclick="rejectLead(${l.id})">Reject</button>` : ''}
+          ${l.status === 'approved' ? `<button class="btn btn-primary btn-sm" onclick="syncLeadZoho(${l.id})">Sync Zoho</button>` : ''}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function rejectLead(leadId) {
+    const reason = window.prompt('Reason for rejection (optional):', 'Rejected from dashboard review');
+    logTerminal(`Rejecting lead #${leadId}...`);
+
+    const res = await fetchAPI(`/api/leads/${leadId}/reject/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reason: reason || '' })
+    });
+
+    if (res) {
+      logTerminal(`🚫 Lead #${leadId} rejected${reason ? `: ${reason}` : ''}`);
+      loadLeadsData();
+    }
+  }
+
+  async function loadSearchJobsData() {
+    const data = await fetchAPI('/dashboard/search-jobs/');
+    const tbody = document.getElementById('table-searches-body');
+    if (data && data.jobs && data.jobs.length > 0) {
+      tbody.innerHTML = data.jobs.map(j => `
+        <tr>
+          <td><strong>${j.query}</strong></td>
+          <td>${j.provider}</td>
+          <td>${j.results_count}</td>
+          <td><span class="badge ${j.status==='completed'?'badge-green':'badge-amber'}">${j.status}</span></td>
+          <td>${j.duration_seconds ? j.duration_seconds.toFixed(1)+'s' : '-'}</td>
+          <td>${new Date(j.created_at).toLocaleTimeString()}</td>
+        </tr>
+      `).join('');
+    } else {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No search jobs executed yet.</td></tr>';
+    }
+  }
+
+  async function loadEnrichmentsData() {
+    const data = await fetchAPI('/dashboard/enrichments/');
+    const tbodies = ['table-enrichments-body', 'table-enrichments-section-body']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    if (data && data.enrichments && data.enrichments.length > 0) {
+      const rows = data.enrichments.map(e => `
+        <tr>
+          <td><strong>${e.company}</strong></td>
+          <td><a href="${e.url}" target="_blank" style="color:var(--accent-blue);">${e.url}</a></td>
+          <td>${e.pages_crawled}</td>
+          <td><span class="badge ${e.status==='completed'?'badge-green':'badge-amber'}">${e.status}</span></td>
+          <td>${new Date(e.created_at).toLocaleTimeString()}</td>
+        </tr>
+      `).join('');
+      tbodies.forEach(tbody => tbody.innerHTML = rows);
+    } else {
+      tbodies.forEach(tbody => tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No website crawl logs found.</td></tr>');
+    }
+  }
+
+  async function loadOutreachData() {
+    const data = await fetchAPI('/dashboard/outreach/');
+    outreachDrafts = (data && data.drafts) || [];
+    const tbodies = ['table-outreach-body', 'table-outreach-section-body']
+      .map(id => document.getElementById(id)).filter(Boolean);
+    if (outreachDrafts.length > 0) {
+      const rows = outreachDrafts.map(d => `
+        <tr>
+          <td><strong>${d.company}</strong></td>
+          <td><span class="badge badge-purple">${d.channel}</span></td>
+          <td>${d.subject || 'No Subject'}</td>
+          <td>${d.ai_generated ? 'AI Model' : 'Manual'}</td>
+          <td><span class="badge badge-blue">${d.status}</span></td>
+          <td>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openMessageModal(${d.id})">View Msg</button>
+          </td>
+        </tr>
+      `).join('');
+      tbodies.forEach(tbody => tbody.innerHTML = rows);
+    } else {
+      tbodies.forEach(tbody => tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No outreach drafts generated.</td></tr>');
+    }
+  }
+
+  function openMessageModal(draftId) {
+    const draft = outreachDrafts.find(item => String(item.id) === String(draftId));
+    if (!draft) return;
+
+    document.getElementById('message-modal-company').textContent = draft.company || 'Unknown company';
+    document.getElementById('message-modal-subject').textContent = draft.subject || 'No subject';
+    document.getElementById('message-modal-body').textContent = draft.body || 'No message content available.';
+    document.getElementById('message-copy-status').textContent = '';
+    document.getElementById('modal-message').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(() => document.querySelector('#modal-message .message-modal-close')?.focus());
+  }
+
+  function closeMessageModal() {
+    document.getElementById('modal-message').classList.remove('open');
+    document.body.style.overflow = '';
+    if (messageModalCopyTimer) {
+      clearTimeout(messageModalCopyTimer);
+      messageModalCopyTimer = null;
+    }
+  }
+
+  async function copyMessageToClipboard() {
+    const message = document.getElementById('message-modal-body').textContent || '';
+    const status = document.getElementById('message-copy-status');
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(message);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = message;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } finally {
+          input.remove();
+        }
+        if (!copied) throw new Error('Clipboard copy was blocked');
+      }
+      status.textContent = 'Copied to clipboard';
+      if (messageModalCopyTimer) clearTimeout(messageModalCopyTimer);
+      messageModalCopyTimer = setTimeout(() => { status.textContent = ''; }, 2500);
+    } catch (error) {
+      status.textContent = 'Copy failed — select the message and press Ctrl+C';
+    }
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.getElementById('modal-message').classList.contains('open')) {
+      closeMessageModal();
+    }
+  });
+
+  async function triggerRunCampaign(id) {
+    logTerminal(`Initiating execution for Campaign #${id}...`);
+    const res = await fetchAPI(`/api/campaigns/${id}/run/`, { method: 'POST' });
+    if (res) {
+      logTerminal(`✅ Campaign #${id} started successfully! Task ID: ${res.task_id}`);
+      loadAllDashboardData();
+    }
+  }
+
+  function runActiveCampaign() {
+    const id = document.getElementById('orchestrator-campaign-select').value;
+    if (!id) return alert("Select a campaign first");
+    triggerRunCampaign(id);
+  }
+
+  async function pauseActiveCampaign() {
+    const id = document.getElementById('orchestrator-campaign-select').value;
+    if (!id) return alert("Select a campaign first");
+    logTerminal(`Pausing Campaign #${id}...`);
+    const res = await fetchAPI(`/api/campaigns/${id}/pause/`, { method: 'POST' });
+    if (res) {
+      logTerminal(`⏸ Campaign #${id} paused.`);
+      loadAllDashboardData();
+    }
+  }
+
+  async function approveLead(leadId) {
+    logTerminal(`Approving lead #${leadId}...`);
+    const res = await fetchAPI(`/api/leads/${leadId}/approve/`, { method: 'POST' });
+    if (res) {
+      logTerminal(`✅ Lead #${leadId} approved for CRM sync`);
+      loadLeadsData();
+    }
+  }
+
+  async function syncLeadZoho(leadId) {
+    logTerminal(`Syncing lead #${leadId} to Zoho CRM...`);
+    const res = await fetchAPI(`/api/leads/${leadId}/sync_zoho/`, { method: 'POST' });
+    if (res) {
+      logTerminal(`🚀 Lead #${leadId} synced to Zoho CRM! Zoho Lead ID: ${res.zoho_lead_id}`);
+      loadLeadsData();
+    }
+  }
+
+  async function testZohoConnection() {
+    logTerminal("Testing Zoho CRM integration connection...");
+    const res = await fetchAPI('/api/integrations/zoho/integration/test_connection/', { method: 'POST' });
+    if (res && res.status === 'success') {
+      logTerminal("✅ Zoho CRM Connection OK!");
+      alert("Zoho CRM Connection Successful!");
+    } else {
+      logTerminal("❌ Zoho CRM Connection failed.");
+    }
+  }
+
+  async function requalifyLeads() {
+    logTerminal("Re-qualifying leads with current gates...");
+    const res = await fetchAPI('/dashboard/requalify/', { method: 'POST' });
+    if (res && res.stats) {
+      const s = res.stats;
+      logTerminal(`✅ Requalification complete: ${s.qualified} qualified, ${s.scored} scored, ${s.rejected} rejected, ${s.unchanged} unchanged, ${s.errors} errors`);
+      if (res.changed && res.changed.length) {
+        res.changed.forEach(c => logTerminal(`  ${c.company} (${c.domain}): ${c.from} -> ${c.to} (score=${c.score})`));
+      }
+      loadAllDashboardData();
+    } else {
+      logTerminal("❌ Requalification failed or returned no data.");
+    }
+  }
+
+  let loadedSegments = [];
+
+  async function loadSegments() {
+    const select = document.getElementById('campaign-segment-select');
+    if (!select) return;
+    const data = await fetchAPI('/api/segments/segments/');
+    if (data) {
+      loadedSegments = data.results || data;
+      select.innerHTML = '<option value="">-- Select a segment (optional) --</option>';
+      loadedSegments.forEach(s => {
+        select.innerHTML += `<option value="${s.id}">${s.name} (${s.priority || ''})</option>`;
+      });
+    }
+  }
+
+  function onSegmentSelectChange(segmentId) {
+    if (!segmentId) return;
+    const seg = loadedSegments.find(s => String(s.id) === String(segmentId));
+    if (!seg) return;
+
+    const nameInput = document.getElementById('campaign-name-input');
+    const industryInput = document.getElementById('campaign-industry-input');
+    const painInput = document.getElementById('campaign-pain-points-input');
+    const signalsInput = document.getElementById('campaign-buying-signals-input');
+    const solutionsInput = document.getElementById('campaign-solutions-input');
+    const rolesInput = document.getElementById('campaign-target-roles-input');
+
+    if (!nameInput.value || nameInput.value.includes('Discovery')) {
+      nameInput.value = `${seg.name} Discovery`;
+    }
+    if (seg.industries && seg.industries.length) {
+      industryInput.value = seg.industries[0];
+    } else if (seg.key) {
+      industryInput.value = seg.key;
+    }
+    if (seg.pain_points && seg.pain_points.length) {
+      painInput.value = seg.pain_points.join(', ');
+    }
+    if (seg.buying_signals && seg.buying_signals.length) {
+      signalsInput.value = seg.buying_signals.join(', ');
+    }
+    if (seg.primary_offers && seg.primary_offers.length) {
+      solutionsInput.value = seg.primary_offers.join(', ');
+    }
+    if (seg.buyers && seg.buyers.primary && seg.buyers.primary.length) {
+      rolesInput.value = seg.buyers.primary.join(', ');
+    } else {
+      rolesInput.value = 'CEO, COO, CTO';
+    }
+    logTerminal(`📋 Auto-filled campaign parameters from segment "${seg.name}"`);
+  }
+
+  async function openNewCampaignModal() {
+    document.getElementById('modal-campaign').style.display = 'flex';
+    await loadSegments();
+  }
+  function closeNewCampaignModal() {
+    document.getElementById('modal-campaign').style.display = 'none';
+  }
+
+  async function handleCreateCampaign(e) {
+    e.preventDefault();
+    const form = e.target;
+    const rawSegment = form.segment.value;
+    const data = {
+      name: form.name.value,
+      industry: form.industry.value,
+      locations: form.locations.value.split(',').map(s => s.trim()).filter(Boolean),
+      pain_points: form.pain_points.value.split(',').map(s => s.trim()).filter(Boolean),
+      buying_signals: form.buying_signals.value.split(',').map(s => s.trim()).filter(Boolean),
+      solutions: form.solutions.value.split(',').map(s => s.trim()).filter(Boolean),
+      target_roles: form.target_roles.value.split(',').map(s => s.trim()).filter(Boolean),
+      segment: rawSegment ? parseInt(rawSegment) : null,
+      minimum_score: parseInt(form.minimum_score.value) || 6,
+      max_results: parseInt(form.max_results.value) || 100
+    };
+
+    logTerminal(`Creating campaign "${data.name}"...`);
+    const res = await fetchAPI('/api/campaigns/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    });
+
+    if (res && res.id) {
+      logTerminal(`✅ Campaign created (ID #${res.id}). Triggering execution...`);
+      closeNewCampaignModal();
+      triggerRunCampaign(res.id);
+    }
+  }
+
+  // Initial Load
+  document.addEventListener('DOMContentLoaded', () => {
+    loadAllDashboardData();
+  });
+</script>
+
+</body>
+</html>
