@@ -1,8 +1,9 @@
-# Pluggedspace Lead Generation Engine — Blueprint
+# Prospect Intelligence & Lead Scoring Blueprint
+*ProspectFinder by Pluggedspace Labs*
 
-> **Positioning:** We don't sell AI to companies. We solve complex business and technology problems with software, AI, data and infrastructure.
+> **Positioning:** Problem-first lead discovery. We identify companies facing complex business and technology bottlenecks and match them with appropriate software, AI, and workflow solutions.
 >
-> **Strategy change:** Don't make Weave the target. Make the business problem the target. Pluggedspace can then sell: **Problem → Solution → Managed implementation → Weave/AI/Atlas where appropriate.**
+> **Core Principle:** Target business problems and buying triggers, not just static industry categories. **Problem → Solution → Implementation.**
 
 ---
 
@@ -10,9 +11,9 @@
 
 Segment definitions live in code at `services/target_segments.py` + `services/segments/` and are the source of truth for the engine, scoring, and outreach.
 
-| # | Segment | Key | Typical problem | Primary Pluggedspace entry | Weave potential | Priority |
-|---|---------|-----|-----------------|---------------------------|-----------------|----------|
-| 1 | Technology & Digital Products | `technology_digital_products` | Scaling, architecture, API/integration, infra reliability, tech debt | Engineering, cloud, AI, data, SaaS, managed engineering | High | 5/5 |
+| # | Segment | Key | Typical problem | Primary Entry Offer | Automation Potential | Priority |
+|---|---------|-----|-----------------|---------------------|----------------------|----------|
+| 1 | Technology & Digital Products | `technology_digital_products` | Scaling, architecture, API/integration, infra reliability, tech debt | Engineering, cloud, AI, data, SaaS | High | 5/5 |
 | 2 | Financial Services & Fintech | `financial_services_fintech` | Payment/API integration, compliance, fraud/risk, reporting | Infrastructure, integrations, automation, security | Very High | 5/5 |
 | 3 | Industrial, Engineering & Manufacturing | `industrial_engineering_manufacturing` | Manual operations, asset monitoring, ERP integration, data silos | Digital systems, infrastructure, data, automation | High (later-stage) | 5/5 |
 | 4 | Logistics, Supply Chain & Field Operations | `logistics_supply_chain` | Dispatch, tracking, fleet monitoring, customer service, reporting | Automation, dashboards, integrations, agents | Very High | 5/5 |
@@ -89,22 +90,22 @@ Classify every detected trigger. Example scoring weights for triggers:
 ## 5. Problem → Solution Mapping
 
 ```
-Business problem → Solution → Managed implementation → Weave/AI/Atlas where appropriate
+Business problem → Qualified Trigger → Solution Architecture → Outreach Strategy
 ```
 
-| Segment | Primary offers | Expansion (Weave/Atlas) |
-|---------|---------------|--------------------------|
-| Technology & Digital | Backend engineering, API integration, cloud/infra modernization, AI integration, data infra, QA automation, SaaS, managed engineering | Atlas, Akili Weave |
-| Financial | API integration, infra modernization, data systems, workflow automation, cybersecurity/compliance, custom enterprise software | Atlas, Akili Weave, Trust Portal, AI risk/compliance |
-| Industrial | Digital operations system, monitoring dashboard, asset/maintenance automation, data integration, network/infra modernization, cybersecurity, custom software | Akili Weave |
-| Logistics | Operations dashboards, workflow automation, data integration, custom logistics software, API integrations | AI customer service, dispatch/workflow agents, reporting agents, Akili Weave |
-| Retail/Commerce | Inventory systems, operations dashboards, data platforms, CRM automation, customer-service AI, e-commerce integrations, workflow automation, custom SaaS | Akili Weave |
+| Segment | Primary Offers | Expansion Solutions |
+|---------|---------------|---------------------|
+| Technology & Digital | Backend engineering, API integration, cloud/infra modernization, AI integration, data infra, QA automation, SaaS | ML pipelines, autonomous support/research agents |
+| Financial | API integration, infra modernization, data systems, workflow automation, cybersecurity/compliance, custom software | Automated reconciliation, AI fraud/risk workflows |
+| Industrial | Digital operations system, monitoring dashboard, asset/maintenance automation, data integration, network modernization | Multi-step process automation, IoT telemetry |
+| Logistics | Operations dashboards, workflow automation, data integration, custom logistics software, API integrations | AI customer service, dispatch/workflow automation |
+| Retail/Commerce | Inventory systems, operations dashboards, data platforms, CRM automation, customer-service AI, e-commerce integrations | Inventory sync pipelines, customer support agents |
 
 ---
 
-## 6. Pluggedspace Opportunity Score (100-point model)
+## 6. Lead Opportunity Score (100-point model)
 
-Alongside the existing 20-point lead score, the engine computes a richer **Opportunity Score** used for prioritization and qualification:
+Alongside the 20-point lead score, the engine computes a richer **Opportunity Score** used for prioritization and qualification:
 
 | Factor | Weight | Notes |
 |--------|--------|-------|
@@ -115,8 +116,8 @@ Alongside the existing 20-point lead score, the engine computes a richer **Oppor
 | Buying trigger | 20 | Recency + strength of triggers |
 | Decision-maker found | 10 | Key buyer identified + contactable |
 | Budget potential | 10 | Company size / industry signals |
-| Solution fit | 10 | Problem maps to Pluggedspace offer |
-| Weave fit (bonus) | +5 | Multi-step autonomous workflow potential |
+| Solution fit | 10 | Problem maps to target service offer |
+| Automation fit (bonus) | +5 | Multi-step autonomous workflow potential |
 | Contactability | ±5 | Email/LinkedIn/phone availability |
 
 **Qualification thresholds** (tune as data accumulates):
@@ -131,7 +132,7 @@ Alongside the existing 20-point lead score, the engine computes a richer **Oppor
 
 ## 7. Data Model & Storage (Django)
 
-**Recommendation:** Keep the lead-intelligence database in Pluggedspace infrastructure and use Zoho as the sales execution layer (not the intelligence database). This is important given Zoho Free-edition constraints.
+**Recommendation:** Keep the lead-intelligence database in your self-hosted instance and sync qualified leads to your CRM (e.g., Zoho) as the sales execution layer.
 
 ### New / extended models
 
@@ -193,7 +194,7 @@ Use Zoho as the **sales execution layer**. Sync approved/high-quality leads.
 | Phone | Company.phone |
 | Email | Company.email |
 | Number Of Employees | Company.employee_count |
-| Lead Source | e.g. "Pluggedspace Lead Engine" |
+| Lead Source | e.g. "ProspectFinder Intelligence" |
 | Segments | TargetSegment.name |
 | Description | Scored reasoning / evidence summary |
 | Custom: Opportunity Score | Company.opportunity_score |

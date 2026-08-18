@@ -1,4 +1,5 @@
-# Pluggedspace Prospect Intelligence Engine - Development Guide
+# ProspectFinder — Development Guide
+*Prospect Intelligence Engine by Pluggedspace Labs*
 
 ## Quick Start Commands
 
@@ -276,12 +277,12 @@ celery -A config flower --port=5555
 ## Support
 
 For technical issues:
-1. Check this guide
+1. Check this guide and README.md
 2. Review Django admin for error logs
 3. Check Celery logs
 4. Review system events in audit log
 
-For questions about Pluggedspace business logic:
-- Contact the sales team
-- Review the main dashboard cheat sheet
-- Consult industry profiles
+For customizations & industry profiles:
+- Review `services/industry_profiles.py` to add search queries and signals
+- Review `services/target_segments.py` to customize ICP definitions
+- Consult `docs/LEAD_GENERATION_BLUEPRINT.md` for scoring methodology

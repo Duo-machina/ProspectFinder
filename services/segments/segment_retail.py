@@ -17,7 +17,7 @@ SEGMENT = {
         "transactions": "Medium/high",
         "technology_maturity": "Low/medium/fragmented",
         "growth": "Expanding",
-        "geography": "Nigeria/Africa",
+        "geography": "Global / Multi-region",
     },
     "pain_points": [
         "Inventory visibility",
@@ -56,26 +56,27 @@ SEGMENT = {
         "Custom SaaS",
     ],
     "expansion_offers": [
-        "Akili Weave (customer support, sales/marketing, reporting, research, internal knowledge, workflow automation)",
+        "Customer support AI agents",
+        "Automated reporting & dashboard pipelines",
+        "Inventory synchronization workflows",
     ],
     "weave_potential": "High",
     "search_queries": [
-        "retail chain Nigeria branches inventory",
+        "retail chain branches inventory",
         "multi-store POS integration",
-        "ecommerce store expansion Nigeria",
+        "ecommerce store expansion",
         "retail customer support automation",
-        "fashion retail expansion Lagos",
-        "store expansion announcement Nigeria",
-        "supermarket chain Nigeria technology",
-        "distribution company branches Nigeria",
+        "retail expansion",
+        "store expansion announcement",
+        "supermarket chain technology",
+        "distribution company branches",
     ],
     "exclusions": [
         "Single-location shops with no expansion signal and no tech investment",
         "Pure dropshippers with no physical operations or inventory complexity",
     ],
     "rationale": (
-        "The site's retail vertical focuses on inventory synchronization, customer "
-        "support and digital commerce. The multi-store retailer case study is a "
-        "precedent for inventory, sales, stock-transfer and reporting fragmentation."
+        "High fit for inventory synchronization, multi-branch operations, customer "
+        "support automation, and resolving sales/stock-transfer data fragmentation."
     ),
 }

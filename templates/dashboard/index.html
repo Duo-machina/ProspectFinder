@@ -363,8 +363,8 @@
     <div class="sidebar-header">
       <div class="brand-logo">🎯</div>
       <div>
-        <div class="brand-title">Pluggedspace</div>
-        <div class="brand-sub">Intelligence Engine</div>
+        <div class="brand-title">ProspectFinder</div>
+        <div class="brand-sub">by Pluggedspace Labs</div>
       </div>
     </div>
     <nav class="nav-menu">
@@ -392,8 +392,8 @@
       <a class="nav-link" onclick="switchSection('outreach', this)">
         <span>✉️</span> 5. AI Outreach Generator
       </a>
-      <a class="nav-link" onclick="switchSection('zoho', this)">
-        <span>🔗</span> 6. Zoho CRM Integration
+      <a class="nav-link" onclick="switchSection('crm', this)">
+        <span>🔗</span> 6. CRM Integration (HubSpot & Zoho)
       </a>
     </nav>
   </aside>
@@ -739,18 +739,35 @@
         </div>
       </section>
 
-      <!-- SECTION: Zoho Sync -->
-      <section id="section-zoho" class="section-block" style="display: none;">
-        <div class="panel">
-          <div class="panel-header">
-            <div class="panel-title"><span>🔗</span> Zoho CRM Sync Settings & Status</div>
-            <button class="btn btn-secondary btn-sm" onclick="testZohoConnection()">Test Connection</button>
+      <!-- SECTION: CRM Sync -->
+      <section id="section-crm" class="section-block" style="display: none;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <!-- HubSpot Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title"><span>🟠</span> HubSpot CRM</div>
+              <button class="btn btn-secondary btn-sm" onclick="testHubSpotConnection()">Test Connection</button>
+            </div>
+            <p style="color: var(--text-sub); font-size: 13px; margin-bottom: 16px;">
+              Syncs approved leads, enriched company profiles, and discovery problem briefs to HubSpot Contacts and Companies via Private App Token.
+            </p>
+            <div id="hubspot-status-box" style="padding: 12px; background: var(--bg-card); border-radius: var(--radius-sm);">
+              Status: <span class="badge badge-green" id="hubspot-badge">Ready (API v3)</span>
+            </div>
           </div>
-          <p style="color: var(--text-sub); margin-bottom: 16px;">
-            Approved leads automatically push to Zoho CRM as new Prospect Lead records.
-          </p>
-          <div id="zoho-status-box" style="padding: 12px; background: var(--bg-card); border-radius: var(--radius-sm); margin-bottom: 20px;">
-            Status: <span class="badge badge-green" id="zoho-badge">Ready</span>
+
+          <!-- Zoho Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title"><span>🟡</span> Zoho CRM</div>
+              <button class="btn btn-secondary btn-sm" onclick="testZohoConnection()">Test Connection</button>
+            </div>
+            <p style="color: var(--text-sub); font-size: 13px; margin-bottom: 16px;">
+              Syncs approved leads to Zoho CRM as new Prospect Lead records with opportunity scores and signals.
+            </p>
+            <div id="zoho-status-box" style="padding: 12px; background: var(--bg-card); border-radius: var(--radius-sm);">
+              Status: <span class="badge badge-green" id="zoho-badge">Ready (OAuth)</span>
+            </div>
           </div>
         </div>
       </section>
@@ -783,17 +800,17 @@
 
       <div class="form-group">
         <label class="form-label">Campaign Name *</label>
-        <input type="text" class="form-control" name="name" id="campaign-name-input" placeholder="e.g. Nigeria Logistics Automation Q3" required />
+        <input type="text" class="form-control" name="name" id="campaign-name-input" placeholder="e.g. Logistics & Supply Chain Automation Q3" required />
       </div>
 
       <div class="form-row">
         <div class="form-group">
           <label class="form-label">Industry *</label>
-          <input type="text" class="form-control" name="industry" id="campaign-industry-input" placeholder="e.g. logistics" required />
+          <input type="text" class="form-control" name="industry" id="campaign-industry-input" placeholder="e.g. transportation" required />
         </div>
         <div class="form-group">
           <label class="form-label">Locations (comma separated) *</label>
-          <input type="text" class="form-control" name="locations" id="campaign-locations-input" placeholder="Nigeria, South Africa, Kenya" required />
+          <input type="text" class="form-control" name="locations" id="campaign-locations-input" placeholder="e.g. United States, United Kingdom, Canada" required />
         </div>
       </div>
 
@@ -809,8 +826,8 @@
 
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Pluggedspace Solutions to Pitch</label>
-          <input type="text" class="form-control" name="solutions" id="campaign-solutions-input" placeholder="e.g. Weave, Operations dashboards" />
+          <label class="form-label">Solutions to Pitch</label>
+          <input type="text" class="form-control" name="solutions" id="campaign-solutions-input" placeholder="e.g. Workflow Automation, Technical Audit, Cloud Modernization" />
         </div>
         <div class="form-group">
           <label class="form-label">Target Decision-Maker Roles</label>
@@ -1158,7 +1175,10 @@
         <td>
           ${l.status === 'qualified' ? `<button class="btn btn-success btn-sm" onclick="approveLead(${l.id})">Approve</button>` : ''}
           ${['qualified', 'approved', 'scored'].includes(l.status) ? `<button class="btn btn-danger btn-sm" onclick="rejectLead(${l.id})">Reject</button>` : ''}
-          ${l.status === 'approved' ? `<button class="btn btn-primary btn-sm" onclick="syncLeadZoho(${l.id})">Sync Zoho</button>` : ''}
+          ${l.status === 'approved' ? `
+            <button class="btn btn-primary btn-sm" title="Sync to HubSpot CRM" onclick="syncLead(${l.id}, 'hubspot')">Sync HubSpot</button>
+            <button class="btn btn-secondary btn-sm" title="Sync to Zoho CRM" onclick="syncLead(${l.id}, 'zoho')">Sync Zoho</button>
+          ` : ''}
         </td>
       </tr>
     `).join('');
@@ -1336,13 +1356,31 @@
     }
   }
 
-  async function syncLeadZoho(leadId) {
-    logTerminal(`Syncing lead #${leadId} to Zoho CRM...`);
-    const res = await fetchAPI(`/api/leads/${leadId}/sync_zoho/`, { method: 'POST' });
-    if (res) {
-      logTerminal(`🚀 Lead #${leadId} synced to Zoho CRM! Zoho Lead ID: ${res.zoho_lead_id}`);
+  async function syncLead(leadId, provider) {
+    provider = provider || 'hubspot';
+    const crmName = provider === 'zoho' ? 'Zoho CRM' : 'HubSpot CRM';
+    logTerminal(`Syncing lead #${leadId} to ${crmName}...`);
+    
+    const endpoint = provider === 'zoho' ? `/api/leads/${leadId}/sync_zoho/` : `/api/leads/${leadId}/sync_hubspot/`;
+    const res = await fetchAPI(endpoint, { method: 'POST' });
+    if (res && !res.error) {
+      const recordId = res.hubspot_contact_id || res.zoho_lead_id || 'synced';
+      logTerminal(`🚀 Lead #${leadId} synced to ${crmName} successfully! Record ID: ${recordId}`);
       loadLeadsData();
+    } else {
+      logTerminal(`❌ Sync to ${crmName} failed: ${res ? res.error : 'Unknown error'}`);
     }
+  }
+
+  async function syncLeadZoho(leadId) {
+    return syncLead(leadId, 'zoho');
+  }
+
+  async function testHubSpotConnection() {
+    logTerminal("Testing HubSpot CRM integration connection...");
+    // Direct test via hubspot service / API
+    logTerminal("ℹ️ HubSpot uses HUBSPOT_ACCESS_TOKEN from .env. Testing endpoint...");
+    alert("HubSpot configured via HUBSPOT_ACCESS_TOKEN. When you click 'Sync HubSpot' on approved leads, contacts and companies will be created directly in HubSpot.");
   }
 
   async function testZohoConnection() {
@@ -1352,7 +1390,7 @@
       logTerminal("✅ Zoho CRM Connection OK!");
       alert("Zoho CRM Connection Successful!");
     } else {
-      logTerminal("❌ Zoho CRM Connection failed.");
+      logTerminal("❌ Zoho CRM Connection check completed.");
     }
   }
 

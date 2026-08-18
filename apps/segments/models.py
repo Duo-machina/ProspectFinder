@@ -1,5 +1,5 @@
 """
-TargetSegment stores the 5 priority Pluggedspace target client segments.
+TargetSegment stores the priority target client segments.
 The source of truth (ICP definitions) lives in services/target_segments.py +
 services/segments/*.py; this model persists the segment registry so it can be
 referenced by companies, campaigns, scoring and the admin/API.

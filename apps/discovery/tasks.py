@@ -200,7 +200,7 @@ def generate_search_queries(campaign):
     """
     queries = []
     industry = campaign.industry.lower()
-    locations = campaign.locations if campaign.locations else ['Nigeria']
+    locations = [loc.strip() for loc in (campaign.locations or []) if loc.strip()]
 
     # Add custom search terms if provided
     if campaign.search_terms:
@@ -208,20 +208,23 @@ def generate_search_queries(campaign):
             queries.append(f"{term}")
 
     # Base company searches
-    for location in locations:
-        queries.append(f"{industry} company {location} contact")
-        queries.append(f"{industry} provider {location} about us")
-        queries.append(f"top {industry} companies {location}")
-
-    # Problem-based searches
-    for pain_point in campaign.pain_points:
+    if locations:
         for location in locations:
-            queries.append(f"{industry} {location} {pain_point}")
-
-    # Signal-based searches
-    for signal in campaign.buying_signals:
-        for location in locations:
-            queries.append(f"{industry} {location} {signal}")
+            queries.append(f"{industry} company {location} contact")
+            queries.append(f"{industry} provider {location} about us")
+            queries.append(f"top {industry} companies {location}")
+            for pain_point in campaign.pain_points:
+                queries.append(f"{industry} {location} {pain_point}")
+            for signal in campaign.buying_signals:
+                queries.append(f"{industry} {location} {signal}")
+    else:
+        queries.append(f"{industry} companies contact")
+        queries.append(f"{industry} service providers about us")
+        queries.append(f"top {industry} companies")
+        for pain_point in campaign.pain_points:
+            queries.append(f"{industry} {pain_point}")
+        for signal in campaign.buying_signals:
+            queries.append(f"{industry} {signal}")
 
     # Remove duplicates and limit
     queries = list(set(queries))
@@ -232,17 +235,17 @@ def _is_in_target_geography(country: str, locations) -> bool:
     """
     Return True if the extracted company country is within the campaign's target
     locations. An empty/unknown country is allowed through (we don't want to
-    discard valid local operators whose country wasn't detected), but a country
-    that is clearly outside the target geography is rejected.
+    discard valid operators whose country wasn't detected). If no locations are
+    specified, all countries are accepted.
     """
     country = (country or '').strip().lower()
     if not country:
         return True
 
-    locations = locations or ['Nigeria']
-    normalized_locations = [str(loc).strip().lower() for loc in locations if str(loc).strip()]
+    normalized_locations = [str(loc).strip().lower() for loc in (locations or []) if str(loc).strip()]
+    if not normalized_locations:
+        return True
 
-    # Match on country name or a distinctive token (e.g. "south africa").
     for loc in normalized_locations:
         if loc in country or country in loc:
             return True

@@ -60,7 +60,7 @@ Your goal is to provide a "Preliminary Audit" that makes the prospect feel you h
 2. Perform a Preliminary Audit:
 - Observed Bottlenecks: Based on the data, where is the likely manual overhead?
 - Hypothesized Leakage: Where are they likely losing efficiency or leads?
-- Audit Focus: What specifically should a full "Pluggedspace Scoping Audit" investigate for this company?
+- Audit Focus: What specifically should a full "Technical Scoping Audit" investigate for this company?
 
 Return ONLY a valid JSON response with the following exact structure:
 {{
@@ -78,7 +78,7 @@ Return ONLY a valid JSON response with the following exact structure:
         "audit_focus": "What a full Scoping Audit would target specifically"
     }},
     "identified_problems": ["problem1", "problem2"],
-    "recommended_solution": "Pluggedspace Scoping Audit / Technical Diagnosis",
+    "recommended_solution": "Technical Scoping Audit / Solution Architecture",
     "outreach_angle": "Suggested approach for outreach that references the preliminary audit"
 }}
 """
@@ -199,7 +199,7 @@ Return ONLY a valid JSON response with:
     "timing_fit": 5,
     "reasoning": "Explanation for each score",
     "identified_problem": "Primary problem identified",
-    "recommended_solution": "Recommended Pluggedspace solution",
+    "recommended_solution": "Recommended solution / offering",
     "outreach_angle": "Suggested outreach approach"
 }}
 """

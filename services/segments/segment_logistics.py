@@ -13,7 +13,7 @@ SEGMENT = {
         "company_types": ["Logistics", "Freight", "Courier", "Warehousing", "Fleet", "Supply-chain"],
         "size": "~20-500+",
         "operations": "High transaction/workflow volume",
-        "geography": "Nigeria/Africa",
+        "geography": "Global / Multi-region",
         "technology_maturity": "Medium",
         "automation_potential": "High",
     },
@@ -52,20 +52,18 @@ SEGMENT = {
         "API integrations",
     ],
     "expansion_offers": [
-        "AI customer service",
-        "autonomous operations agents",
-        "research agents",
-        "dispatch/workflow agents",
-        "reporting agents",
-        "Akili Weave",
+        "AI customer service agents",
+        "Autonomous dispatch & tracking workflows",
+        "Automated reporting engines",
+        "Route optimization integrations",
     ],
     "weave_potential": "Very High",
     "search_queries": [
-        "logistics companies Nigeria dispatch",
+        "logistics companies dispatch automation",
         "freight forwarding automation",
-        "courier fleet tracking Nigeria",
+        "courier fleet tracking",
         "warehouse operations management",
-        "fleet expansion announcement Nigeria",
+        "fleet expansion announcement",
         "logistics technology platform",
         "supply chain reporting automation",
         "courier customer service automation",
@@ -75,8 +73,7 @@ SEGMENT = {
         "Companies with no technology investment signal and no growth trigger",
     ],
     "rationale": (
-        "The site's logistics vertical covers fleet tracking, warehouse dispatch and "
-        "route optimization. Akili Weave supports multi-agent orchestration, workflow "
-        "automation, integrations, governance and human-in-the-loop workflows."
+        "High fit for fleet tracking, warehouse dispatch, route optimization, "
+        "multi-step workflow automation, integrations, governance and human-in-the-loop workflows."
     ),
 }

@@ -1,20 +1,19 @@
 """
 Industry profiles for lead discovery, scoring, and qualification.
-Contains search terms (targeting Nigeria, Sub-Saharan Africa, and Global markets),
-pain points, buying signals, and recommended solutions for each industry.
+Contains standardized search terms, pain points, buying signals,
+and recommended solutions for global B2B industries.
 """
 
 INDUSTRY_PROFILES = {
     "banking": {
         "search_terms": [
-            "commercial banks Nigeria",
-            "digital banks Nigeria",
-            "microfinance banks Nigeria",
-            "tier 1 banks Nigeria",
-            "commercial banks Africa",
-            "neobanks Sub-Saharan Africa",
-            "digital banking platforms Global",
-            "merchant banks Lagos"
+            "commercial banks",
+            "digital banks",
+            "microfinance banks",
+            "tier 1 banks",
+            "neobanks",
+            "digital banking platforms",
+            "merchant banks"
         ],
         "pain_points": [
             "KYC and AML compliance",
@@ -22,7 +21,7 @@ INDUSTRY_PROFILES = {
             "customer onboarding drop-off",
             "core banking integration",
             "fraud detection & risk monitoring",
-            "regulatory reporting CBNC/NFIU",
+            "regulatory reporting & compliance",
             "24/7 multi-channel customer support"
         ],
         "signals": [
@@ -34,7 +33,7 @@ INDUSTRY_PROFILES = {
             "mobile app launch"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Technical Workflow Diagnosis",
             "automated KYC/AML workflow",
             "AI customer service agents",
@@ -45,19 +44,18 @@ INDUSTRY_PROFILES = {
 
     "financial_services": {
         "search_terms": [
-            "fintech companies Nigeria",
-            "payment gateways Nigeria",
-            "asset management companies Nigeria",
-            "lending platforms Nigeria",
-            "fintech startups Africa",
-            "wealthtech companies Sub-Saharan Africa",
-            "global fintech platforms",
-            "remittance companies Lagos"
+            "fintech companies",
+            "payment gateways",
+            "asset management companies",
+            "lending platforms",
+            "fintech startups",
+            "wealthtech platforms",
+            "remittance companies"
         ],
         "pain_points": [
             "high customer acquisition cost",
             "transaction reconciliation",
-            "regulatory compliance SEC/CBN",
+            "regulatory compliance & audits",
             "credit scoring accuracy",
             "customer churn",
             "dispute resolution delays"
@@ -71,7 +69,7 @@ INDUSTRY_PROFILES = {
             "executive hiring"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Financial Infrastructure Diagnosis",
             "automated reconciliation engine",
             "AI dispute resolution",
@@ -82,262 +80,251 @@ INDUSTRY_PROFILES = {
 
     "insurance": {
         "search_terms": [
-            "insurance companies Nigeria",
-            "insurtech startups Nigeria",
-            "health insurance providers Nigeria",
-            "life underwriters Nigeria",
-            "insurance brokers Lagos",
-            "insurance companies Kenya",
-            "insurtech platforms Africa"
+            "insurance companies",
+            "insurtech startups",
+            "health insurance providers",
+            "life underwriters",
+            "insurance brokers",
+            "digital insurance platforms"
         ],
         "pain_points": [
             "slow claims processing",
             "manual policy underwriting",
             "fraudulent claims detection",
-            "low consumer trust & penetration",
+            "customer churn & retention",
             "agent distribution network management",
-            "NAICOM regulatory compliance"
+            "regulatory compliance"
         ],
         "signals": [
+            "new product launch",
+            "bancassurance partnership",
             "insurtech funding",
-            "micro-insurance product launch",
-            "health maintenance organization (HMO) expansion",
-            "digital claims portal launch",
-            "partnership with telcos"
+            "broker network expansion",
+            "digital claims portal rollout"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Insurance Workflow Diagnosis",
             "claims processing automation",
             "AI underwriting assistant",
             "fraud detection engine",
-            "policyholder customer support agent"
+            "policyholder self-service bot"
         ]
     },
 
     "healthcare": {
         "search_terms": [
-            "private hospital groups Nigeria",
-            "diagnostic centres Lagos",
-            "healthtech startups Nigeria",
-            "pharmaceutical manufacturers Nigeria",
-            "telemedicine platforms Africa",
-            "medical chains Sub-Saharan Africa",
-            "healthtech companies Global"
+            "private hospital groups",
+            "diagnostic clinic networks",
+            "healthtech startups",
+            "pharmaceutical manufacturers",
+            "medical laboratory chains",
+            "telehealth platforms"
         ],
         "pain_points": [
-            "manual patient intake & records",
-            "appointment scheduling & no-shows",
-            "hmo billing and claims reconciliation",
-            "medical inventory management",
-            "patient follow-up & compliance",
-            "fragmented electronic health records (EHR)"
+            "patient wait times & scheduling",
+            "fragmented electronic medical records",
+            "inventory waste for drugs & reagents",
+            "billing reconciliation & HMO approvals",
+            "patient follow-up & compliance"
         ],
         "signals": [
-            "new branch/hospital launch",
-            "telehealth platform launch",
-            "international hospital accreditation",
+            "new hospital branch opening",
             "medical equipment procurement",
-            "healthtech funding"
+            "healthtech funding",
+            "pharmacy chain acquisition",
+            "telemedicine service rollout"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Healthtech Infrastructure Diagnosis",
             "AI patient triage and appointment agent",
             "EHR data integration",
-            "HMO billing automation",
-            "telemedicine workflow engine"
+            "HMO billing automation engine",
+            "pharmacy inventory intelligence"
         ]
     },
 
     "education": {
         "search_terms": [
-            "private universities Nigeria",
-            "international schools Lagos",
-            "edtech startups Nigeria",
-            "online learning platforms Africa",
-            "tertiary institutions Nigeria",
-            "corporate training providers Global"
+            "private universities",
+            "international schools",
+            "edtech startups",
+            "professional training institutes",
+            "online learning platforms"
         ],
         "pain_points": [
-            "manual admissions processing",
-            "tuition fee collection & tracking",
-            "student support response delays",
-            "learning management system (LMS) integration",
-            "alumni engagement",
-            "accreditation documentation"
+            "student enrollment drop-off",
+            "tuition payment reconciliation",
+            "manual grading & transcript processing",
+            "alumni engagement & tracking",
+            "online learning management system integration"
         ],
         "signals": [
-            "new campus opening",
-            "e-learning portal launch",
-            "international university partnership",
-            "NUC program accreditation",
-            "edtech venture investment"
+            "new campus accreditation",
+            "digital learning initiative",
+            "edtech venture investment",
+            "partnership with international universities"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Education Systems Diagnosis",
             "admissions automation agent",
             "student support AI chatbot",
-            "tuition reconciliation engine",
-            "LMS integration tools"
+            "fee payment reconciliation engine",
+            "LMS integration pipeline"
         ]
     },
 
     "manufacturing": {
         "search_terms": [
-            "FMCG manufacturing companies Nigeria",
-            "industrial manufacturers Lagos",
-            "food and beverage manufacturers Nigeria",
-            "packaging companies Nigeria",
-            "manufacturing companies Sub-Saharan Africa",
-            "chemical manufacturing plants Nigeria"
+            "manufacturing companies",
+            "industrial manufacturers",
+            "food and beverage manufacturers",
+            "packaging companies",
+            "plastics manufacturing",
+            "chemical manufacturing plants"
         ],
         "pain_points": [
-            "supply chain downtime",
-            "raw material inventory tracking",
-            "preventive equipment maintenance",
+            "supply chain delays & import dependency",
+            "equipment downtime & maintenance tracking",
+            "inventory overstock & stockout",
             "quality control documentation",
-            "distributor order management",
-            "factory floor reporting"
+            "distributor ordering & reconciliation"
         ],
         "signals": [
-            "ISO certification",
             "factory expansion",
-            "new product line launch",
-            "automation equipment installation",
-            "export license acquisition"
+            "new production line installation",
+            "ISO certification announcement",
+            "export license acquisition",
+            "ERP system implementation"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Manufacturing Workflow Diagnosis",
             "predictive maintenance workflows",
             "distributor ordering portal",
-            "quality management automation",
-            "factory reporting dashboard"
+            "supply chain telemetry dashboard",
+            "quality control logging system"
         ]
     },
 
-    "oil_gas": {
+    "energy": {
         "search_terms": [
-            "oil servicing companies Nigeria",
-            "upstream oil and gas companies Nigeria",
-            "downstream petroleum distributors Nigeria",
-            "epc contractors oil gas Nigeria",
-            "energy engineering firms Port Harcourt",
-            "oilfield servicing West Africa"
+            "oil servicing companies",
+            "upstream energy companies",
+            "downstream petroleum distributors",
+            "EPC contractors energy",
+            "commercial solar companies",
+            "independent power producers"
         ],
         "pain_points": [
-            "NUPRC/NMDPRA regulatory compliance",
-            "HSE (Health, Safety, Environment) audit tracking",
-            "tender and bid document management",
-            "field logistics & equipment tracking",
-            "subcontractor compliance",
-            "local content reporting (NCDMB)"
+            "regulatory compliance & environmental reporting",
+            "contract & tender document management",
+            "field asset tracking & maintenance",
+            "vendor verification & procurement bottlenecks",
+            "health, safety & environment incident logging"
         ],
         "signals": [
-            "NCDMB certification",
             "marginal field award",
-            "major offshore contract win",
-            "HSE milestone achievement",
-            "joint venture partnership"
+            "solar mini-grid deployment",
+            "refinery maintenance contract",
+            "joint venture partnership",
+            "renewable energy license"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Energy Infrastructure Diagnosis",
             "regulatory compliance automation",
             "tender document generation agent",
-            "HSE audit tracking system",
-            "contractor compliance dashboard"
+            "field asset telemetry dashboard",
+            "vendor qualification portal"
         ]
     },
 
     "construction": {
         "search_terms": [
-            "civil engineering companies Nigeria",
-            "building construction contractors Lagos",
-            "infrastructure developers Nigeria",
-            "real estate construction firms Nigeria",
-            "construction companies Kenya",
-            "mega project contractors West Africa"
+            "civil engineering contractors",
+            "commercial real estate developers",
+            "infrastructure construction companies",
+            "architectural consulting firms",
+            "building materials manufacturers"
         ],
         "pain_points": [
-            "project delay and cost overrun tracking",
-            "site material procurement",
-            "subcontractor daily reporting",
-            "architectural document versioning",
-            "client progress reporting",
-            "safety compliance audits"
+            "project delay tracking & budget overruns",
+            "subcontractor management & invoice verification",
+            "procurement delays for construction materials",
+            "safety compliance & daily site logs",
+            "client progress reporting"
         ],
         "signals": [
-            "government infrastructure contract win",
-            "commercial project groundbreaking",
-            "equipment fleet expansion",
+            "major infrastructure contract award",
+            "mixed-use development launch",
+            "state government project tender",
             "joint venture announcement"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Construction Workflow Diagnosis",
             "project tracking workflow engine",
             "subcontractor management portal",
-            "automated progress reporting",
-            "procurement workflows"
+            "automated client progress reporter",
+            "site safety compliance logging"
         ]
     },
 
     "real_estate": {
         "search_terms": [
-            "property development companies Lagos",
-            "real estate developers Nigeria",
-            "facility management companies Nigeria",
-            "commercial real estate firms Abuja",
-            "proptech startups Africa",
-            "luxury real estate developers Nigeria"
+            "property development companies",
+            "estate management firms",
+            "proptech platforms",
+            "commercial leasing agencies",
+            "facility management companies"
         ],
         "pain_points": [
-            "high volume of unqualified buyer leads",
-            "manual property showing schedules",
-            "tenant rent collection & reminders",
-            "facility maintenance dispatch",
-            "legal document & deed processing"
+            "lead follow-up speed for high-intent buyers",
+            "tenant rent collection & service charge tracking",
+            "facility maintenance request routing",
+            "KYC for property buyers & documentation",
+            "portfolio vacancy tracking"
         ],
         "signals": [
-            "new estate launch",
-            "off-plan project sales",
-            "proptech funding",
-            "land acquisition announcement",
+            "new estate phase launch",
+            "proptech seed funding",
+            "commercial property acquisition",
+            "facility management contract win",
             "branch expansion"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Real Estate Ops Diagnosis",
             "proptech AI sales & inquiry agent",
             "tenant portal & automated rent collection",
-            "facility maintenance dispatch workflow"
+            "facility maintenance ticketing engine",
+            "property documentation workflow"
         ]
     },
 
     "telecommunications": {
         "search_terms": [
-            "telecom operators Nigeria",
-            "internet service providers (ISP) Lagos",
-            "tower infrastructure companies Nigeria",
-            "fiber optic network providers Nigeria",
-            "telecom companies Sub-Saharan Africa",
-            "mobile network operators Africa"
+            "telecom infrastructure companies",
+            "internet service providers",
+            "fiber optic cable operators",
+            "VAS and telecom aggregators",
+            "tower management companies"
         ],
         "pain_points": [
-            "high volume subscriber support tickets",
-            "network outage dispatch & communication",
-            "KYC SIM registration compliance (NCC)",
-            "churn prediction and retention",
-            "enterprise sales pipeline management"
+            "high customer churn due to network downtime",
+            "field engineer dispatch & SLA tracking",
+            "complex billing & subscription renewals",
+            "regulatory reporting & license compliance",
+            "enterprise B2B sales pipeline tracking"
         ],
         "signals": [
-            "5G spectrum rollout",
+            "5G / fiber rollout announcement",
             "fiber network expansion",
-            "tower acquisition",
-            "MVNO license approval",
+            "tower infrastructure sale/leaseback",
+            "license approval",
             "data center launch"
         ],
         "solutions": [
@@ -345,18 +332,18 @@ INDUSTRY_PROFILES = {
             "outage alert & dispatch automation",
             "enterprise sales workflow engine",
             "compliance automation",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "technology": {
         "search_terms": [
-            "SaaS startups Nigeria",
-            "software development companies Lagos",
-            "IT consulting firms Nigeria",
-            "cloud infrastructure providers Africa",
-            "tech startups Nairobi Kenya",
-            "enterprise software companies Global"
+            "SaaS startups",
+            "software development companies",
+            "IT consulting firms",
+            "cloud infrastructure providers",
+            "enterprise software companies",
+            "AI and data platforms"
         ],
         "pain_points": [
             "customer onboarding bottlenecks",
@@ -366,384 +353,362 @@ INDUSTRY_PROFILES = {
             "churn reduction"
         ],
         "signals": [
-            "Y Combinator / Techstars accelerator entry",
+            "accelerator entry",
             "seed / series A funding round",
-            "product-hunt launch",
+            "product launch",
             "global expansion announcement",
             "engineering team hiring surge"
         ],
         "solutions": [
-            "Weave",
+            "Workflow Automation",
             "AI technical support agent",
             "automated customer onboarding workflows",
-            "API documentation generator"
+            "API documentation generator",
+            "Data Pipeline Integration"
         ]
     },
 
     "retail": {
         "search_terms": [
-            "ecommerce stores Nigeria",
-            "supermarket chains Lagos",
-            "retail fashion brands Nigeria",
-            "online marketplaces Africa",
-            "quick commerce startups Nigeria",
-            "consumer retail chains Sub-Saharan Africa"
+            "supermarket chains",
+            "e-commerce platforms",
+            "fashion retail chains",
+            "electronics distributors",
+            "pharmacy retail chains",
+            "multi-location retailers"
         ],
         "pain_points": [
-            "order status customer inquiry volume",
-            "inventory sync across online & physical stores",
-            "returns and refund processing",
-            "cart abandonment recovery",
-            "last-mile delivery coordination"
+            "multi-location inventory visibility & transfer",
+            "omnichannel customer support",
+            "supplier invoice reconciliation",
+            "point-of-sale data fragmentation",
+            "cart abandonment & online checkout friction"
         ],
         "signals": [
-            "new retail outlet opening",
-            "mobile app launch",
-            "ecommerce platform migration",
-            "funding round",
-            "black friday / festive campaign push"
+            "new store opening",
+            "e-commerce platform migration",
+            "loyalty app launch",
+            "distribution warehouse expansion",
+            "supply chain partnership"
         ],
         "solutions": [
-            "AI sales and WhatsApp shopping agent",
+            "omnichannel customer service AI",
+            "multi-branch inventory reconciliation",
             "automated order status update engine",
             "cart recovery automation",
             "inventory integration",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "food_beverage": {
         "search_terms": [
-            "food processing companies Nigeria",
-            "beverage manufacturers Nigeria",
-            "quick service restaurant (QSR) chains Lagos",
-            "food brands Nigeria",
-            "beverage distributors West Africa",
-            "food packaging companies Nigeria"
+            "food processing companies",
+            "beverage manufacturing plants",
+            "fast food restaurant chains",
+            "bakery and confectionery manufacturers",
+            "dairy processing companies"
         ],
         "pain_points": [
-            "perishable inventory shelf-life tracking",
-            "distributor order processing delays",
-            "NAFDAC regulatory compliance audits",
-            "franchise quality control consistency",
-            "supply chain cold-chain monitoring"
+            "perishable inventory loss & batch tracking",
+            "distributor credit management & collections",
+            "regulatory compliance audits",
+            "central kitchen to outlet dispatch coordination",
+            "raw material price volatility"
         ],
         "signals": [
-            "NAFDAC product approval",
-            "new restaurant franchise opening",
-            "factory expansion",
-            "export distribution deal"
+            "new QSR outlet opening",
+            "factory line expansion",
+            "regulatory product approval",
+            "distribution franchise rollout",
+            "packaging redesign launch"
         ],
         "solutions": [
-            "NAFDAC compliance workflow system",
+            "perishable inventory batch tracker",
+            "distributor ordering & collection workflow",
+            "compliance workflow system",
             "distributor automated order agent",
             "franchise audit dashboard",
-            "Weave"
-        ]
-    },
-
-    "energy": {
-        "search_terms": [
-            "solar energy companies Nigeria",
-            "renewable energy providers Lagos",
-            "commercial solar installers Nigeria",
-            "mini-grid developers Nigeria",
-            "clean energy companies Sub-Saharan Africa",
-            "energy transition firms Africa"
-        ],
-        "pain_points": [
-            "site audit and solar proposal turnaround time",
-            "customer installment payment collection",
-            "field technician dispatch and scheduling",
-            "remote solar inverter monitoring alert handling",
-            "government renewable subsidy compliance"
-        ],
-        "signals": [
-            "REA (Rural Electrification Agency) grant award",
-            "commercial solar contract win",
-            "climate fund investment",
-            "mini-grid commissioning"
-        ],
-        "solutions": [
-            "solar lead qualification & proposal agent",
-            "payment reminder & automated collection workflow",
-            "field technician dispatch system",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "agriculture": {
         "search_terms": [
-            "agribusiness companies Nigeria",
-            "agritech startups Nigeria",
-            "commercial farming ventures Nigeria",
-            "agricultural export companies Nigeria",
-            "agritech startups Kenya",
-            "food processors West Africa"
+            "agribusiness companies",
+            "poultry and livestock farms",
+            "crop processing and export companies",
+            "fertilizer and agrochemical distributors",
+            "agritech startups"
         ],
         "pain_points": [
-            "outgrower farmer network communication",
-            "grain storage and loss tracking",
-            "export certification and phytosanitary compliance",
-            "farm-to-market logistics coordination",
-            "weather and yield reporting"
+            "outgrower farmer management & communication",
+            "export documentation & phytosanitary compliance",
+            "produce loss during transit & warehousing",
+            "commodity price fluctuation & buyer matching",
+            "farm input distribution tracking"
         ],
         "signals": [
-            "CBN Anchor Borrowers / agricultural grant",
-            "export contract announcement",
-            "processing plant installation",
-            "agritech funding"
+            "export certification award",
+            "agro-processing factory commissioning",
+            "agritech venture funding",
+            "outgrower scheme expansion",
+            "agricultural loan facility disbursement"
         ],
         "solutions": [
+            "agribusiness supply chain dashboard",
+            "commodity export documentation engine",
             "farmer network SMS/WhatsApp automated agent",
             "export documentation workflow",
             "outgrower management dashboard",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "transportation": {
         "search_terms": [
-            "logistics companies Nigeria",
-            "freight forwarding companies Lagos",
-            "3PL logistics providers Nigeria",
-            "ride-hailing startups Nigeria",
-            "fleet management companies Nigeria",
-            "interstate transport companies Nigeria",
-            "mobility tech startups Africa"
+            "logistics companies",
+            "freight forwarding companies",
+            "courier and express delivery companies",
+            "fleet management companies",
+            "interstate bus transport operators",
+            "haulage companies",
+            "cold chain logistics providers"
         ],
         "pain_points": [
-            "driver onboarding and background verification",
-            "real-time shipment tracking inquiries",
-            "fleet vehicle maintenance scheduling",
-            "port clearing documentation delays",
-            "fuel consumption monitoring"
+            "manual dispatch & trip assignment",
+            "customer tracking inquiries volume",
+            "driver compliance, onboarding & fuel theft",
+            "waybill and proof-of-delivery paperwork delays",
+            "cross-border customs clearance bottlenecks"
         ],
         "signals": [
             "fleet expansion",
-            "new route launch",
-            "mobility funding",
-            "port logistics contract",
+            "new sorting hub commissioning",
+            "e-commerce logistics partnership",
+            "cross-border expansion",
             "warehouse opening"
         ],
         "solutions": [
-            "Pluggedspace Scoping Audit",
+            "Technical Scoping Audit",
             "Logistics Infrastructure Diagnosis",
             "automated driver onboarding verification",
             "real-time tracking WhatsApp agent",
-            "fleet maintenance workflow engine"
+            "automated proof-of-delivery workflow",
+            "fleet dispatch AI assistant"
         ]
     },
 
     "media": {
         "search_terms": [
-            "broadcasting companies Nigeria",
-            "digital media agencies Lagos",
-            "media production houses Nigeria",
-            "publishing companies Nigeria",
-            "outdoor advertising firms Lagos",
-            "digital news platforms Africa"
+            "digital media publishers",
+            "commercial radio stations",
+            "television broadcasting networks",
+            "advertising and media agencies",
+            "outdoor billboard media companies"
         ],
         "pain_points": [
-            "ad campaign performance reporting",
-            "content licensing & rights management",
-            "advertiser lead response times",
-            "high volume media asset metadata tagging",
-            "client billing and subscriptions"
+            "ad campaign performance reporting delays",
+            "content rights & licensing tracking",
+            "advertiser invoice reconciliation",
+            "audience analytics fragmentation across platforms",
+            "lead qualification for media buy inquiries"
         ],
         "signals": [
-            "new channel launch",
-            "streaming platform expansion",
-            "agency merger / acquisition",
-            "major brand ad partnership"
+            "digital streaming platform launch",
+            "new radio/TV license",
+            "media agency network win",
+            "podcast network launch",
+            "brand partnership deal"
         ],
         "solutions": [
             "advertiser sales inquiry AI agent",
             "automated campaign reporting dashboard",
             "content rights workflow system",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "entertainment": {
         "search_terms": [
-            "music record labels Nigeria",
-            "film production studios Nollywood",
-            "event management companies Lagos",
-            "talent management agencies Nigeria",
-            "gaming & esports companies Africa",
-            "entertainment platforms West Africa"
+            "film production studios",
+            "music record labels",
+            "event management companies",
+            "ticketing platforms",
+            "talent management agencies"
         ],
         "pain_points": [
-            "artist contract & royalty tracking",
-            "event ticketing & attendee verification",
-            "sponsorship proposal management",
-            "merchandise order fulfillment",
-            "social audience inquiry automation"
+            "event ticketing fraud & reconciliation",
+            "artist royalty calculation & distribution",
+            "sponsorship proposal generation & tracking",
+            "attendee customer support during peak events",
+            "vendor contracting for major festivals"
         ],
         "signals": [
-            "global distribution deal (Netflix/Prime/Universal)",
-            "major festival announcement",
-            "venture funding round",
-            "international talent signing"
+            "streaming distribution deal",
+            "international concert tour announcement",
+            "ticketing partnership agreement",
+            "record label joint venture",
+            "film festival premiere"
         ],
         "solutions": [
             "sponsorship & booking AI agent",
             "royalty & contract workflow system",
             "event support chatbot",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "sports": {
         "search_terms": [
-            "sports betting companies Nigeria",
-            "sports management agencies Nigeria",
-            "football academies Lagos",
-            "sports media platforms Africa",
-            "gaming and sports betting companies Kenya",
-            "sports tech startups Global"
+            "sports betting operators",
+            "football clubs and academies",
+            "sports marketing agencies",
+            "esports organizations",
+            "fitness and gym chains"
         ],
         "pain_points": [
-            "high volume customer payout & KYC inquiries",
-            "National Lottery Regulatory Commission (NLRC) compliance",
-            "responsible gaming monitoring",
-            "fan engagement automation",
-            "sponsorship deal tracking"
+            "high volume customer support for payouts/bets",
+            "KYC and identity verification under regulatory rules",
+            "sponsorship lead generation & deal tracking",
+            "membership renewal & churn prevention",
+            "responsible gaming compliance monitoring"
         ],
         "signals": [
-            "gaming license approval",
-            "league sponsorship deal",
-            "mobile app upgrade",
-            "regional expansion"
+            "gaming license renewal/acquisition",
+            "league sponsorship announcement",
+            "esports tournament launch",
+            "fitness chain expansion",
+            "sports betting platform upgrade"
         ],
         "solutions": [
             "24/7 customer support AI agent",
             "automated KYC verification",
             "compliance monitoring workflow",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "government": {
         "search_terms": [
-            "government agencies Nigeria",
-            "federal ministries Abuja",
-            "state government MDAs Lagos",
-            "public sector ICT contractors Nigeria",
-            "e-government service providers Africa",
-            "public sector consulting firms Nigeria"
+            "state internal revenue services",
+            "urban development authorities",
+            "land registry departments",
+            "public water utilities",
+            "waste management authorities",
+            "public transport authorities"
         ],
         "pain_points": [
-            "sluggish citizen service request handling",
-            "paper-based inter-agency file tracking",
-            "public FOI / inquiry backlog",
-            "tender document processing delays",
-            "budget tracking and reporting transparency"
+            "citizen query resolution backlog",
+            "revenue collection leakage & manual receipting",
+            "land title & permit application delays",
+            "public asset maintenance tracking",
+            "inter-agency data silos"
         ],
         "signals": [
-            "e-governance initiative launch",
-            "ICT infrastructure tender publication",
-            "digital transformation mandate",
-            "world bank / donor funded public project"
+            "e-governance digital transformation program",
+            "tax automation initiative",
+            "smart city project announcement",
+            "digital portal launch",
+            "public sector tech tender"
         ],
         "solutions": [
-            "citizen service AI portal agent",
             "document workflow & file tracking system",
             "public inquiry automation",
             "e-government workflow engine",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "non_profit": {
         "search_terms": [
-            "NGOs Nigeria",
-            "international non-governmental organizations Abuja",
-            "development agencies Lagos",
-            "humanitarian aid organizations Africa",
-            "charitable foundations Nigeria",
-            "civil society organizations Sub-Saharan Africa"
+            "international development NGOs",
+            "health and education foundations",
+            "microfinance donor programs",
+            "environmental conservation NGOs",
+            "humanitarian aid organizations"
         ],
         "pain_points": [
-            "rigorous donor grant reporting compliance",
-            "field project monitoring and data collection",
-            "volunteer intake and management",
-            "beneficiary verification",
-            "financial audit documentation"
+            "donor reporting & grant compliance documentation",
+            "field project data collection & verification",
+            "volunteer management & onboarding",
+            "procurement transparency & audit trails",
+            "beneficiary database deduplication"
         ],
         "signals": [
-            "EU/USAID/UN grant award",
-            "new regional program launch",
-            "annual impact report release",
-            "international partnership"
+            "multi-million dollar grant award",
+            "regional project expansion",
+            "consortium partnership with UN agencies",
+            "country program strategy launch",
+            "major recruitment drive"
         ],
         "solutions": [
             "donor reporting automation engine",
             "field data collection workflow",
             "volunteer intake AI chatbot",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "professional_services": {
         "search_terms": [
-            "tier 1 law firms Lagos",
-            "accounting and audit firms Nigeria",
-            "management consulting firms Nigeria",
-            "HR consulting firms Lagos",
-            "tax advisory firms Nigeria",
-            "commercial law firms Abuja"
+            "commercial law firms",
+            "accounting and audit firms",
+            "management consulting companies",
+            "human resources agencies",
+            "tax advisory firms",
+            "public relations agencies"
         ],
         "pain_points": [
-            "time-consuming legal research & document drafting",
-            "client onboarding and engagement letters",
-            "billing and billable hours tracking",
-            "regulatory update tracking for clients",
-            "proposal and pitch preparation"
+            "billable hours tracking & client invoice delays",
+            "manual proposal & pitch deck generation",
+            "client document onboarding & KYC compliance",
+            "knowledge retrieval across past case files",
+            "recruitment screening & candidate shortlisting"
         ],
         "signals": [
-            "partner promotion / hiring",
-            "new practice area launch",
-            "merger announcement",
-            "ranking in Chambers/Legal 500",
-            "new office opening"
+            "new partner appointment",
+            "merger of practice groups",
+            "international affiliation announcement",
+            "office expansion to new cities",
+            "ranking in legal/accounting directories"
         ],
         "solutions": [
             "knowledge management AI agent",
             "document assembly automation",
             "client onboarding workflow",
-            "Weave"
+            "Workflow Automation"
         ]
     },
 
     "hospitality": {
         "search_terms": [
-            "luxury hotel groups Lagos",
-            "hotel chains Nigeria",
-            "resorts and leisure centers Nigeria",
-            "short-let apartment operators Lagos",
-            "travel and tourism agencies Nigeria",
-            "hospitality management companies Sub-Saharan Africa"
+            "boutique hotel chains",
+            "luxury hotel groups",
+            "restaurant and bar chains",
+            "short-let apartment operators",
+            "travel and tour agencies",
+            "conference and event centers"
         ],
         "pain_points": [
-            "24/7 guest reservation inquiries",
-            "multi-channel booking synchronization",
-            "guest review response and reputation management",
-            "event venue booking coordination",
-            "housekeeping and maintenance dispatch"
+            "direct booking vs OTA commission dependency",
+            "guest review response & reputation management",
+            "staff shift scheduling & banquet staffing",
+            "food cost tracking & kitchen inventory waste",
+            "corporate event booking inquiries turnaround"
         ],
         "signals": [
             "new hotel opening",
-            "brand rebranding or renovation",
-            "international hotel franchise agreement",
+            "rebranding / renovation announcement",
+            "hotel management agreement signing",
+            "travel platform mobile app launch",
             "expansion into secondary cities"
         ],
         "solutions": [
             "AI concierge & booking assistant",
             "guest reputation response agent",
             "event venue booking automation",
-            "Weave"
+            "Workflow Automation"
         ]
     }
 }
@@ -788,10 +753,10 @@ def get_industry_profile(industry: str) -> dict:
     # Generic fallback profile for unlisted industries
     return {
         "search_terms": [
-            f"{industry} companies Nigeria",
-            f"{industry} companies Lagos",
-            f"{industry} companies Africa",
-            f"{industry} companies Global"
+            f"{industry} companies",
+            f"{industry} platforms",
+            f"{industry} service providers",
+            f"{industry} enterprises"
         ],
         "pain_points": [
             "manual operations",
@@ -808,9 +773,10 @@ def get_industry_profile(industry: str) -> dict:
             "new branch"
         ],
         "solutions": [
-            "Weave",
-            "workflow automation",
-            "custom AI agents"
+            "Technical Scoping Audit",
+            "Workflow Automation",
+            "Custom AI Agents",
+            "Data Integration Pipeline"
         ]
     }
 

@@ -3,6 +3,9 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from .models import Lead, LeadFeedback
 from .serializers import LeadSerializer, LeadFeedbackSerializer
+from django.conf import settings
+from services.integrations.hubspot_service import HubSpotService
+from services.integrations.zoho_service import ZohoService
 
 
 class LeadViewSet(viewsets.ModelViewSet):
@@ -48,15 +51,13 @@ class LeadViewSet(viewsets.ModelViewSet):
         """Sync lead to Zoho CRM"""
         lead = self.get_object()
         
-        if lead.status != 'approved':
+        if lead.status not in ('approved', 'qualified'):
             return Response(
-                {'error': 'Only approved leads can be synced to Zoho'},
+                {'error': 'Only approved or qualified leads can be synced to CRM'},
                 status=status.HTTP_400_BAD_REQUEST
             )
         
-        # Import here to avoid circular imports
         from services.integrations.zoho_service import ZohoService
-
         
         try:
             zoho_service = ZohoService()
@@ -65,13 +66,52 @@ class LeadViewSet(viewsets.ModelViewSet):
             
             return Response({
                 'message': 'Lead synced to Zoho successfully',
-                'zoho_lead_id': zoho_lead_id
+                'zoho_lead_id': zoho_lead_id,
+                'crm': 'zoho'
             })
         except Exception as e:
             return Response(
                 {'error': f'Failed to sync to Zoho: {str(e)}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
+
+    @action(detail=True, methods=['post'])
+    def sync_hubspot(self, request, pk=None):
+        """Sync lead to HubSpot CRM"""
+        lead = self.get_object()
+        
+        if lead.status not in ('approved', 'qualified'):
+            return Response(
+                {'error': 'Only approved or qualified leads can be synced to CRM'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        from services.integrations.hubspot_service import HubSpotService
+        
+        try:
+            hubspot_service = HubSpotService()
+            hubspot_contact_id = hubspot_service.sync_lead(lead)
+            lead.sync_to_hubspot(hubspot_contact_id)
+            
+            return Response({
+                'message': 'Lead synced to HubSpot successfully',
+                'hubspot_contact_id': hubspot_contact_id,
+                'crm': 'hubspot'
+            })
+        except Exception as e:
+            return Response(
+                {'error': f'Failed to sync to HubSpot: {str(e)}'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+    @action(detail=True, methods=['post'])
+    def sync_crm(self, request, pk=None):
+        """Sync lead to chosen CRM (provider: 'zoho' or 'hubspot')"""
+        crm_provider = request.data.get('provider') or getattr(settings, 'CRM_PROVIDER', 'hubspot').lower()
+        if crm_provider == 'zoho':
+            return self.sync_zoho(request, pk)
+        else:
+            return self.sync_hubspot(request, pk)
     
     @action(detail=False, methods=['get'])
     def high_quality(self, request):

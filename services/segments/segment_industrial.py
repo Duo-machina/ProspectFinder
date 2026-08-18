@@ -4,8 +4,7 @@ SEGMENT = {
     "name": "Industrial, Engineering & Manufacturing",
     "description": (
         "Operationally complex companies with physical assets, engineering teams, "
-        "multiple facilities, or technical workflows that depend on disconnected "
-        "systems. Pluggedspace's engineering/infrastructure positioning is valuable here."
+        "multiple facilities, or technical workflows that depend on disconnected systems."
     ),
     "priority": "★★★★★",
     "priority_rank": 3,
@@ -14,7 +13,7 @@ SEGMENT = {
         "size": "~20-500+ employees",
         "facilities": "One or more",
         "operations": "Asset/process intensive",
-        "geography": "Nigeria first",
+        "geography": "Global / Multi-region",
         "technology_maturity": "Low to medium OR fragmented",
     },
     "pain_points": [
@@ -59,26 +58,26 @@ SEGMENT = {
         "AI-based anomaly/risk detection",
     ],
     "expansion_offers": [
-        "Akili Weave (multi-step operational processes that can be delegated to agents)",
+        "Multi-step operational process automation",
+        "IoT & telemetry data pipelines",
     ],
     "weave_potential": "High (later-stage)",
     "search_queries": [
-        "manufacturing companies Nigeria automation",
+        "manufacturing companies automation",
         "factory floor reporting dashboard",
         "industrial monitor asset maintenance",
-        "engineering firms Nigeria ERP",
-        "manufacturing ERP integration Nigeria",
+        "engineering firms ERP",
+        "manufacturing ERP integration",
         "industrial network infrastructure",
-        "factory expansion Nigeria",
-        "industrial digital transformation Africa",
+        "factory expansion announcement",
+        "industrial digital transformation",
     ],
     "exclusions": [
         "Very large conglomerates with in-house IT unlikely to outsource",
         "Companies with no operational complexity (single small workshop)",
     ],
     "rationale": (
-        "Maps to manufacturing/industrial systems, factory and supply-chain telemetry, "
-        "ERP integration, infrastructure and intelligent digital platforms on the "
-        "solutions page. Aerospace/manufacturing infrastructure case study is a precedent."
+        "High fit for manufacturing/industrial systems, factory and supply-chain telemetry, "
+        "ERP integration, infrastructure modernization and intelligent operations dashboards."
     ),
 }

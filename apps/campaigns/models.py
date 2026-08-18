@@ -43,7 +43,7 @@ class Campaign(models.Model):
     pain_points = models.JSONField(default=list, help_text="Pain points to look for")
     buying_signals = models.JSONField(default=list, help_text="Buying signals to target")
     target_roles = models.JSONField(default=list, help_text="Decision maker roles to find")
-    solutions = models.JSONField(default=list, help_text="Pluggedspace solutions to offer")
+    solutions = models.JSONField(default=list, help_text="Solutions or offerings to pitch")
 
     # Scoring threshold
     minimum_score = models.IntegerField(

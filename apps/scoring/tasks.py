@@ -160,7 +160,7 @@ def _is_actionable_prospect(company, campaign, scoring_result, evidence_list, pr
     """Only create Leads that sales can reasonably contact and act on.
 
     Qualifies a prospect if it meets the campaign minimum score OR has a strong
-    Pluggedspace Opportunity Score (>= 45), has a valid contact route, is a genuine
+    Lead Opportunity Score (>= 45), has a valid contact route, is a genuine
     operating business, and is not a competitor/software vendor.
     """
     opportunity_score = getattr(company, 'opportunity_score', 0) or 0

@@ -17,7 +17,8 @@ class LeadSerializer(serializers.ModelSerializer):
             'primary_contact', 'contact_name', 'score', 'problem_fit', 
             'company_fit', 'decision_maker_fit', 'timing_fit', 
             'confidence_multiplier', 'identified_problem', 'recommended_solution',
-            'outreach_angle', 'status', 'zoho_lead_id', 'created_at', 'updated_at'
+            'outreach_angle', 'status', 'zoho_lead_id', 'hubspot_contact_id',
+            'crm_lead_id', 'created_at', 'updated_at'
         ]
         read_only_fields = ['created_at', 'updated_at']
     

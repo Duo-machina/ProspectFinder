@@ -29,11 +29,11 @@ class Company(models.Model):
         help_text="Target client segment this company belongs to"
     )
 
-    # Pluggedspace Opportunity Score (100-point model, alongside the 20-point Lead.score)
+    # Lead Opportunity Score (100-point model, alongside the 20-point Lead.score)
     opportunity_score = models.IntegerField(
         null=True,
         blank=True,
-        help_text="Pluggedspace Opportunity Score (0-100)"
+        help_text="Lead Opportunity Score (0-100)"
     )
     scoring_breakdown = models.JSONField(
         default=dict,

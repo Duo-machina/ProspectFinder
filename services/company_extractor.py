@@ -226,8 +226,8 @@ class CompanyExtractor:
             'read more', 'author', 'opinion', 'interview', 'feature',
             'product review', 'product comparison', 'directory', 'listicle',
             'learnership', 'training', 'course', 'playbook', 'template',
-            'market outlook', 'market report', 'companies in nigeria',
-            'companies in south africa', 'what is logistics'
+            'market outlook', 'market report', 'companies in the area',
+            'what is logistics'
         ]
 
         negative_url_parts = [
@@ -357,19 +357,27 @@ class CompanyExtractor:
 
     def extract_country(self, soup, url: str) -> str:
         """Extract country from URL or page content"""
-        # Try to extract from URL
-        if '.ng' in url or 'nigeria' in url.lower():
-            return 'Nigeria'
-        if '.ke' in url or 'kenya' in url.lower():
-            return 'Kenya'
-        if '.gh' in url or 'ghana' in url.lower():
-            return 'Ghana'
-        if '.co.za' in url or 'south africa' in url.lower():
-            return 'South Africa'
+        # Common Country Code TLDs
+        cctld_map = {
+            '.us': 'United States', '.uk': 'United Kingdom', '.co.uk': 'United Kingdom',
+            '.ca': 'Canada', '.de': 'Germany', '.fr': 'France', '.au': 'Australia',
+            '.ng': 'Nigeria', '.ke': 'Kenya', '.gh': 'Ghana', '.co.za': 'South Africa',
+            '.in': 'India', '.sg': 'Singapore', '.ae': 'United Arab Emirates',
+            '.nl': 'Netherlands', '.es': 'Spain', '.it': 'Italy', '.br': 'Brazil'
+        }
+        url_lower = url.lower()
+        for tld, country in cctld_map.items():
+            if tld in url_lower:
+                return country
 
         # Try to extract from page content
         page_text = soup.get_text()
-        for country in ['Nigeria', 'Kenya', 'Ghana', 'South Africa', 'Uganda', 'Tanzania']:
+        major_countries = [
+            'United States', 'United Kingdom', 'Canada', 'Germany', 'France',
+            'Australia', 'South Africa', 'Nigeria', 'Kenya', 'Ghana', 'India',
+            'Singapore', 'United Arab Emirates', 'Netherlands'
+        ]
+        for country in major_countries:
             if country in page_text:
                 return country
 
@@ -377,12 +385,16 @@ class CompanyExtractor:
 
     def extract_city(self, soup) -> str:
         """Extract city from page content"""
-        nigerian_cities = ['Lagos', 'Abuja', 'Port Harcourt', 'Kano', 'Ibadan',
-                          'Benin City', 'Warri', 'Aba', 'Jos', 'Ilorin']
+        global_cities = [
+            'New York', 'London', 'San Francisco', 'Los Angeles', 'Chicago',
+            'Toronto', 'Berlin', 'Paris', 'Sydney', 'Singapore', 'Dubai',
+            'Amsterdam', 'Lagos', 'Nairobi', 'Johannesburg', 'Cape Town',
+            'Accra', 'Austin', 'Boston', 'Seattle', 'Atlanta'
+        ]
 
         page_text = soup.get_text()
 
-        for city in nigerian_cities:
+        for city in global_cities:
             if city in page_text:
                 return city
 

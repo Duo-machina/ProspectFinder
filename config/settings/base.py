@@ -81,16 +81,24 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME', 'prospect_intelligence'),
-        'USER': os.environ.get('DB_USER', 'postgres'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
-        'PORT': os.environ.get('DB_PORT', '5432'),
+if os.environ.get('DB_HOST'):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ.get('DB_NAME', 'prospect_intelligence'),
+            'USER': os.environ.get('DB_USER', 'postgres'),
+            'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+            'HOST': os.environ.get('DB_HOST', 'localhost'),
+            'PORT': os.environ.get('DB_PORT', '5432'),
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # Password validation
@@ -117,7 +125,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'Africa/Lagos'
+TIME_ZONE = os.environ.get('TIME_ZONE', 'UTC')
 
 USE_I18N = True
 
@@ -205,6 +213,12 @@ LLM_API_KEY = os.environ.get('LLM_API_KEY', os.environ.get('GROQ_API_KEY', ''))
 LLM_MODEL = os.environ.get('LLM_MODEL', 'llama-3.3-70b-versatile')
 GROQ_API_KEY = os.environ.get('GROQ_API_KEY', LLM_API_KEY)
 
+# CRM Integration Configuration (Options: zoho, hubspot)
+CRM_PROVIDER = os.environ.get('CRM_PROVIDER', 'hubspot')  # Default CRM provider
+
+# HubSpot CRM Configuration
+HUBSPOT_ACCESS_TOKEN = os.environ.get('HUBSPOT_ACCESS_TOKEN', '')
+
 # Zoho CRM Configuration
 ZOHO_CLIENT_ID = os.environ.get('ZOHO_CLIENT_ID', '')
 ZOHO_CLIENT_SECRET = os.environ.get('ZOHO_CLIENT_SECRET', '')
@@ -216,12 +230,20 @@ RATE_LIMIT_SEARCH_API = int(os.environ.get('RATE_LIMIT_SEARCH_API', '100'))  # r
 RATE_LIMIT_WEBSITE_CRAWL = int(os.environ.get('RATE_LIMIT_WEBSITE_CRAWL', '1000'))  # requests per day
 
 # Caching
-CACHES = {
-    'default': {
-        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-        'LOCATION': os.environ.get('CACHE_URL', 'redis://localhost:6379/1'),
+if os.environ.get('CACHE_URL') or os.environ.get('REDIS_URL'):
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+            'LOCATION': os.environ.get('CACHE_URL') or os.environ.get('REDIS_URL', 'redis://localhost:6379/1'),
+        }
     }
-}
+else:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'prospect-cache',
+        }
+    }
 
 # Company enrichment cache duration (in days)
 COMPANY_ENRICHMENT_CACHE_DAYS = int(os.environ.get('COMPANY_ENRICHMENT_CACHE_DAYS', '30'))

@@ -4,15 +4,14 @@ SEGMENT = {
     "name": "Financial Services & Fintech",
     "description": (
         "Transaction-heavy, integration-heavy and compliance-sensitive financial "
-        "companies. Strongly supported by Pluggedspace positioning and case-study history "
-        "(trading infrastructure, API integration, reliability, automation)."
+        "companies requiring high reliability, API integration, and process automation."
     ),
     "priority": "★★★★★",
     "priority_rank": 2,
     "icp": {
         "company_types": ["Fintech", "Payment company", "Lending", "Insurance", "Investment/trading"],
         "size": "~20-500 employees",
-        "geography": "Nigeria/Africa initially",
+        "geography": "Global / Multi-region",
         "technology_maturity": "Medium/high",
         "data_intensity": "High",
         "regulatory_sensitivity": "Medium/high",
@@ -54,20 +53,19 @@ SEGMENT = {
         "Custom enterprise software",
     ],
     "expansion_offers": [
-        "Atlas",
-        "Akili Weave",
-        "Trust Portal",
-        "AI risk/compliance systems",
+        "Automated reconciliation engines",
+        "Compliance & audit workflows",
+        "AI risk/fraud detection systems",
     ],
     "weave_potential": "Very High",
     "search_queries": [
-        "fintech Nigeria payment integration",
-        "payment companies Nigeria API",
+        "fintech payment integration",
+        "payment companies API",
         "insurtech claims automation",
         "lending platform infrastructure",
-        "trading platform Nigeria reliability",
+        "trading platform reliability",
         "fintech compliance automation",
-        "bank digital transformation Nigeria",
+        "bank digital transformation",
         "financial services hiring engineers",
     ],
     "exclusions": [
@@ -75,7 +73,7 @@ SEGMENT = {
         "No funding, no license and no engineering/tech investment signal",
     ],
     "rationale": (
-        "Akili Weave supports compliance/risk operations, customer support, data analysis, "
-        "reporting and enterprise workflow automation. Trust Portal gives credibility."
+        "High demand for automated compliance/risk operations, customer support, data analysis, "
+        "reconciliation, reporting and enterprise workflow automation."
     ),
 }

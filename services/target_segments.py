@@ -1,13 +1,12 @@
 """
-Target client segments for Pluggedspace lead discovery, scoring, and qualification.
+Target client segments for lead discovery, scoring, and qualification.
 
 This module defines the 5 priority target client segments and their Ideal Customer
-Profiles (ICPs). It is segment-first and problem-first: we don't sell AI to companies,
-we solve complex business and technology problems with software, AI, data and
-infrastructure.
+Profiles (ICPs). It is segment-first and problem-first: identifying complex business
+and technology problems that can be solved with software, AI, data and infrastructure.
 
 Each segment defines: ICP attributes, pain points, buying signals/triggers, buyer
-titles, primary entry offers, Weave potential, search queries, exclusions, priority.
+titles, primary entry offers, automation potential, search queries, exclusions, priority.
 
 The industry profiles in services/industry_profiles.py map onto these 5 segments via
 SEGMENT_TO_INDUSTRIES / INDUSTRY_TO_SEGMENT.

@@ -10,12 +10,12 @@ The platform is a Django-based lead intelligence system with the following respo
 - signal detection and lead scoring
 - human review and approval workflows
 - outbound outreach drafting
-- Zoho CRM synchronization
+- CRM synchronization (HubSpot & Zoho)
 
 ### Core runtime components
 - Django web application
 - Django REST API
-- PostgreSQL database
+- SQLite (local default) or PostgreSQL database
 - Redis cache and message broker
 - Celery workers for asynchronous processing
 - Flower for task monitoring
@@ -32,14 +32,14 @@ The platform is a Django-based lead intelligence system with the following respo
 - signals: evidence and buying-signal detection
 - scoring: lead ranking, approval, and CRM handoff
 - outreach: content generation and communication tracking
-- integrations/zoho: CRM integration logic
+- integrations: CRM integration logic (HubSpot & Zoho)
 - audit: system event and change logging
 
 ### Runtime services
 - web: Django application server
 - worker: Celery worker
 - flower: Celery monitoring UI
-- db: PostgreSQL database
+- db: SQLite or PostgreSQL database
 - redis: Redis broker/cache
 
 ## 3. Environment and configuration
@@ -50,16 +50,18 @@ The main settings are defined in the Django settings module and read from enviro
 - DJANGO_SECRET_KEY: secret key for Django
 - DEBUG: enable or disable debug mode
 - ALLOWED_HOSTS: comma-separated hostnames
-- DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT: database connection settings
+- DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT: database connection settings (optional; defaults to SQLite)
 - CELERY_BROKER_URL: Redis broker URL
 - LLM_API_KEY or GROQ_API_KEY: AI provider credentials
 - LLM_MODEL: AI model selection
 - SEARCH_API_PROVIDER and related keys: search provider configuration
-- ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_REFRESH_TOKEN: CRM integration credentials
+- CRM_PROVIDER: chosen CRM ('hubspot' or 'zoho')
+- HUBSPOT_ACCESS_TOKEN: HubSpot Private App Token
+- ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_REFRESH_TOKEN: Zoho CRM credentials
 
 ### Recommended defaults
 - DEBUG=False in production
-- use a dedicated PostgreSQL instance rather than the local SQLite fallback
+- use a dedicated PostgreSQL instance rather than the local SQLite fallback for production
 - set ALLOWED_HOSTS explicitly for production hosts
 - keep secrets in a secure secret manager or environment file outside the repository
 
@@ -70,6 +72,7 @@ The main settings are defined in the Django settings module and read from enviro
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+python manage.py makemigrations
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver

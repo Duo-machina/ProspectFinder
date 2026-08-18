@@ -157,7 +157,7 @@ class ZohoService:
             'Website': f"https://{company.domain}" if company.domain else '',
             'City': company.city,
             'Description': lead.identified_problem,
-            'Lead_Source': 'Pluggedspace Prospect Intelligence',
+            'Lead_Source': 'ProspectFinder Intelligence',
             'Product_Interest': lead.recommended_solution,
         }
         
@@ -175,8 +175,9 @@ class ZohoService:
             data['Email'] = company.email
             data['Phone'] = company.phone
         
-        # Add custom fields for Pluggedspace data
-        data['Pluggedspace_Lead_Score'] = lead.score
+        # Add custom fields for intelligence scoring data
+        data['Opportunity_Score'] = getattr(company, 'opportunity_score', lead.score)
+        data['Lead_Score'] = lead.score
         data['Problem_Fit'] = lead.problem_fit
         data['Company_Fit'] = lead.company_fit
         data['Timing_Fit'] = lead.timing_fit

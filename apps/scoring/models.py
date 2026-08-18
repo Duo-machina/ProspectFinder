@@ -20,6 +20,8 @@ class Lead(models.Model):
         ('approved', 'Approved'),
         ('rejected', 'Rejected'),
         ('zoho_synced', 'Zoho Synced'),
+        ('hubspot_synced', 'HubSpot Synced'),
+        ('crm_synced', 'CRM Synced'),
         ('opportunity', 'Opportunity'),
         ('won', 'Won'),
         ('lost', 'Lost'),
@@ -84,12 +86,14 @@ class Lead(models.Model):
     
     # Lead qualification details
     identified_problem = models.TextField(blank=True, help_text="Identified problem statement")
-    recommended_solution = models.CharField(max_length=255, blank=True, help_text="Recommended Pluggedspace solution")
+    recommended_solution = models.CharField(max_length=255, blank=True, help_text="Recommended solution or offering")
     outreach_angle = models.TextField(blank=True, help_text="Suggested outreach angle")
     
     # Status and integration
     status = models.CharField(max_length=50, choices=STATUS_CHOICES, default='new')
     zoho_lead_id = models.CharField(max_length=100, blank=True, help_text="Zoho CRM lead ID")
+    hubspot_contact_id = models.CharField(max_length=100, blank=True, help_text="HubSpot CRM contact ID")
+    crm_lead_id = models.CharField(max_length=100, blank=True, help_text="External CRM record ID")
     
     # Metadata
     created_at = models.DateTimeField(auto_now_add=True)
@@ -98,16 +102,20 @@ class Lead(models.Model):
     class Meta:
         ordering = ['-score', '-created_at']
         indexes = [
-            models.Index(fields=['campaign']),
-            models.Index(fields=['company']),
+            models.Index(fields=['campaign', 'status']),
+            models.Index(fields=['score']),
             models.Index(fields=['status']),
-            models.Index(fields=['-score']),
-            models.Index(fields=['-created_at']),
+            models.Index(fields=['created_at']),
         ]
         unique_together = [['campaign', 'company']]
     
     def __str__(self):
-        return f"{self.company.name} - Score: {self.score}"
+        return f"{self.company.name} - Score: {self.score} ({self.status})"
+    
+    @property
+    def primary_contact(self):
+        """Get the primary decision maker contact"""
+        return self.company.contacts.filter(is_decision_maker=True).first()
     
     def calculate_total_score(self):
         """
@@ -119,7 +127,7 @@ class Lead(models.Model):
         return self.score
     
     def approve(self):
-        """Approve lead for Zoho sync"""
+        """Approve lead for CRM sync"""
         self.status = 'approved'
         self.save()
     
@@ -131,7 +139,15 @@ class Lead(models.Model):
     def sync_to_zoho(self, zoho_lead_id):
         """Mark lead as synced to Zoho"""
         self.zoho_lead_id = zoho_lead_id
+        self.crm_lead_id = zoho_lead_id
         self.status = 'zoho_synced'
+        self.save()
+
+    def sync_to_hubspot(self, hubspot_contact_id):
+        """Mark lead as synced to HubSpot"""
+        self.hubspot_contact_id = hubspot_contact_id
+        self.crm_lead_id = hubspot_contact_id
+        self.status = 'hubspot_synced'
         self.save()
     
     def meets_minimum_score(self, minimum_score):

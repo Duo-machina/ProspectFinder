@@ -11,7 +11,7 @@ from services.target_segments import get_segment_for_industry
 
 
 class LeadScorer:
-    """Calculate lead scores using the 20-point model + Pluggedspace Opportunity Score"""
+    """Calculate lead scores using the 20-point model + Lead Opportunity Score"""
 
     def classify_segment(self, company: Company) -> Optional[str]:
         """
@@ -41,7 +41,7 @@ class LeadScorer:
         except Exception:
             pass
 
-        # Compute + persist the Pluggedspace Opportunity Score
+        # Compute + persist the Lead Opportunity Score
         try:
             opportunity = self.calculate_opportunity_score(company, evidence_list)
             company.opportunity_score = opportunity['total_score']
@@ -80,9 +80,9 @@ class LeadScorer:
 
     def calculate_opportunity_score(self, company: Company, evidence_list: list = None) -> Dict:
         """
-        Calculate the Pluggedspace Opportunity Score (0-100 + up to +5 Weave bonus).
+        Calculate the Lead Opportunity Score (0-100 + up to +5 automation bonus).
         This is the richer scoring model used for prioritization and qualification,
-        alongside the existing 20-point Lead score.
+        alongside the 20-point Lead score.
         """
         if evidence_list is None:
             evidence_list = list(company.evidence.all())
@@ -176,18 +176,18 @@ class LeadScorer:
         if industry_profile and industry_profile.get('solutions'):
             solution_fit = min(solution_fit + 3, 10)
 
-        # --- Weave fit (bonus, 0-5) ---
-        weave_fit = 0
+        # --- Automation & Agentic fit (bonus, 0-5) ---
+        automation_fit = 0
         if company.segment:
             weave_val = (company.segment.weave_potential or '').lower()
             if 'very' in weave_val:
-                weave_fit = 5
+                automation_fit = 5
             elif 'high' in weave_val:
-                weave_fit = 4
-        # Multi-step automation keywords add to Weave fit
-        weave_keywords = ['automation', 'workflow', 'customer service', 'dispatch', 'reporting', 'support']
-        if any(k in text for k in weave_keywords):
-            weave_fit = min(weave_fit + 1, 5)
+                automation_fit = 4
+        # Multi-step automation keywords add to automation fit
+        automation_keywords = ['automation', 'workflow', 'customer service', 'dispatch', 'reporting', 'support']
+        if any(k in text for k in automation_keywords):
+            automation_fit = min(automation_fit + 1, 5)
 
         # --- Contactability (0-5) ---
         contactability = 0
@@ -205,12 +205,13 @@ class LeadScorer:
             icp_match + company_size + complexity + tech_need +
             trigger + dm + budget + solution_fit + contactability
         )
-        total = min(base_total + weave_fit, 105)
+        total = min(base_total + automation_fit, 105)
 
         return {
             'total_score': min(total, 100),  # Report base score capped at 100
             'base_score': base_total,
-            'weave_bonus': weave_fit,
+            'automation_bonus': automation_fit,
+            'weave_bonus': automation_fit,  # Backward compatibility
             'icp_match': icp_match,
             'company_size': company_size,
             'operational_complexity': complexity,
@@ -226,7 +227,7 @@ class LeadScorer:
     def _calculate_problem_fit(self, company: Company, campaign, evidence_list: list) -> int:
         """
         Calculate problem fit score (0-5).
-        Measures how well company problems match Pluggedspace services.
+        Measures how well company problems match target service offerings.
         """
         score = 0
         
@@ -427,7 +428,7 @@ class LeadScorer:
         
         # Problem fit reasoning
         if scoring_result['problem_fit'] >= 4:
-            reasoning_parts.append("Strong problem alignment with Pluggedspace services")
+            reasoning_parts.append("Strong problem alignment with service offerings")
         elif scoring_result['problem_fit'] >= 2:
             reasoning_parts.append("Moderate problem alignment")
         else:
@@ -466,7 +467,7 @@ class LeadScorer:
     
     def recommend_solution(self, company: Company, scoring_result: Dict) -> str:
         """
-        Recommend the best Pluggedspace solution based on lead analysis.
+        Recommend the best solution based on lead analysis.
         Prefers segment primary offers, then industry profile, then heuristics.
         """
         # Segment primary offer is the strongest signal
@@ -480,8 +481,8 @@ class LeadScorer:
 
         # Heuristic fallback
         if scoring_result.get('problem_fit', 0) >= 4 and scoring_result.get('timing_fit', 0) >= 4:
-            return 'Weave'  # High urgency and problem fit suggests Weave
+            return 'Workflow Automation'  # High urgency and problem fit suggests workflow automation
         elif scoring_result.get('company_fit', 0) >= 4:
-            return 'custom infrastructure'  # Complex company needs custom solutions
+            return 'Custom Infrastructure'  # Complex company needs custom solutions
         else:
-            return 'automation'  # Default to automation
+            return 'Process Automation'  # Default to automation

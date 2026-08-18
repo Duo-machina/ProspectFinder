@@ -4,15 +4,15 @@ SEGMENT = {
     "name": "Technology & Digital Products",
     "description": (
         "Software-dependent companies that need stronger engineering, infrastructure, "
-        "data, AI, or automation capabilities. Core segment for Pluggedspace's "
-        "enterprise software, cloud, data, AI and managed-engineering capabilities."
+        "data, AI, or automation capabilities. Core segment for "
+        "enterprise software, cloud, data, AI and managed engineering capabilities."
     ),
     "priority": "★★★★★",
     "priority_rank": 1,
     "icp": {
         "company_types": ["SaaS", "fintech-tech", "marketplaces", "platforms", "digital services"],
         "size": "~10-250 employees",
-        "geography": "Nigeria initially; Africa + international later",
+        "geography": "Global / Multi-region",
         "technology_maturity": "Medium to high",
         "internal_engineering": "Small/medium team or overloaded engineering team",
         "growth_stage": "Startup to scale-up to mid-market",
@@ -57,17 +57,17 @@ SEGMENT = {
         "Managed engineering",
     ],
     "expansion_offers": [
-        "Atlas (AI/data infrastructure)",
-        "Akili Weave (agentic engineering, support, research or business automation)",
+        "Data & ML pipelines",
+        "AI agents (support, research, workflow automation)",
     ],
     "weave_potential": "High",
     "search_queries": [
-        "SaaS startups Nigeria engineering",
+        "SaaS startups engineering",
         "fintech platform API integration",
-        "marketplace platform scale-up Africa",
-        "startup hiring backend engineers Lagos",
-        "SaaS raising funding Nigeria",
-        "platform rebuild announcement Africa",
+        "marketplace platform scale-up",
+        "startup hiring backend engineers",
+        "SaaS raising funding",
+        "platform rebuild announcement",
         "tech startup platform rebuild",
         "SaaS data pipeline infrastructure",
     ],
@@ -77,8 +77,7 @@ SEGMENT = {
         "Very early pre-product startups with no revenue",
     ],
     "rationale": (
-        "Maps directly to Pluggedspace enterprise software, cloud, data, AI and "
-        "managed-engineering capabilities. Existing case studies (trading platform "
-        "stabilization + Deriv API integration; AI-assisted software testing) are precedents."
+        "Maps directly to enterprise software, cloud, data, AI and "
+        "managed engineering capabilities."
     ),
 }

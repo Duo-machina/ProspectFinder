@@ -1,1 +1,1 @@
-"""Target segments app — persists the 5 priority Pluggedspace ICP segments."""
+"""Target segments app — persists the 5 priority ICP target client segments."""
